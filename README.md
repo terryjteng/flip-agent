@@ -75,6 +75,19 @@ To add a source, subclass `Source` in `src/flip_agent/sources/`, implement `list
 
 Copy `config.example.toml` to `flip-agent.toml` (git-ignored) to set profit targets, per-category shipping costs, and fee rates. **The built-in fee rates are approximate.** Marketplaces change fees often and by category, so check current rates before relying on the numbers.
 
+## Dashboard
+
+`dashboard/` is a React (Vite + Tailwind) dashboard for the scan results. It shows the suggested buys with capital needed and projected profit. Each item links to the listing (or a search for it on the marketplace it came from), to recent sold comps, and to the sell page, and its details show the profit math and every matched comp. You can switch the selling platform (eBay, Mercari, Poshmark, FB Marketplace) to compare fees.
+
+```bash
+python dashboard/scripts/export_data.py   # refresh dashboard/public/data/scan.json
+cd dashboard
+npm install
+npm run dev                               # http://localhost:5173
+```
+
+The export script takes the same `--source csv --listings ... --comps ...` and `--config` options as `scan`. Use **Open scan file** in the dashboard to view any export without rebuilding. To deploy on Vercel, set the project's root directory to `dashboard`.
+
 ## Project layout
 
 ```
