@@ -20,6 +20,7 @@ class Listing:
     url: str = ""
     location: str = ""
     match_key: str = ""  # optional exact key (e.g. a model number) for comp matching
+    image_url: str = ""
 
     @property
     def total_cost(self) -> float:
@@ -38,6 +39,7 @@ class Listing:
             url=d.get("url", ""),
             location=d.get("location", ""),
             match_key=d.get("match_key", ""),
+            image_url=d.get("image_url", ""),
         )
 
     def to_dict(self) -> dict[str, Any]:

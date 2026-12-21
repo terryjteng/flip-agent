@@ -57,6 +57,27 @@ export function listingLink(listing) {
   return { href: google(listing.title), label: "Search the web", direct: false };
 }
 
+const BUY_ELSEWHERE = [
+  ["ebay", (t) => `https://www.ebay.com/sch/i.html?_nkw=${q(t)}&LH_BIN=1&_sop=15`],
+  ["facebook", SOURCE_SEARCH.facebook],
+  ["offerup", SOURCE_SEARCH.offerup],
+  ["craigslist", SOURCE_SEARCH.craigslist],
+  ["mercari", SOURCE_SEARCH.mercari],
+  ["goodwill", SOURCE_SEARCH.goodwill],
+];
+
+/** Every place to buy it: the listing itself first, then searches on other
+ * marketplaces (eBay is Buy It Now, cheapest first). */
+export function buyLinks(listing) {
+  const own = listingLink(listing);
+  const others = BUY_ELSEWHERE.filter(([id]) => id !== listing.source).map(([id, search]) => ({
+    id,
+    label: sourceLabel(id),
+    href: search(listing.title, listing.location),
+  }));
+  return [{ id: listing.source, label: own.label, href: own.href, primary: true }, ...others];
+}
+
 /** Recently sold listings for a title, to check the resale estimate. */
 export function soldLink(title, platform = "ebay") {
   switch (platform) {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T18:32:44+00:00",
+  "generated_at": "2026-12-21T18:50:55+00:00",
   "version": "0.1.0",
   "source": "sample",
   "default_platform": "ebay",
@@ -21,7 +21,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "LEGO-75192"
+          "match_key": "LEGO-75192",
+          "image_url": ""
         },
         "estimate": {
           "value": 726.2,
@@ -100,7 +101,8 @@
             "days_ago": 32,
             "match_key": "LEGO-75192"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -113,7 +115,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "PATA-NANO"
+          "match_key": "PATA-NANO",
+          "image_url": ""
         },
         "estimate": {
           "value": 89.3,
@@ -176,7 +179,15 @@
             "days_ago": 22,
             "match_key": "PATA-NANO"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg/500px-Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Patagonia_Nano-Puff_Jacket_(51011161655).jpg",
+          "license": "CC BY 2.0",
+          "author": "ajay_suresh",
+          "source": "Wikimedia Commons",
+          "query": "Patagonia Nano Puff Jacket"
+        }
       },
       {
         "listing": {
@@ -189,7 +200,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "VITAMIX-5200"
+          "match_key": "VITAMIX-5200",
+          "image_url": ""
         },
         "estimate": {
           "value": 169.84,
@@ -284,7 +296,15 @@
             "days_ago": 44,
             "match_key": "VITAMIX-5200"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Vitamix_5200_Classic_Blender.jpg/500px-Vitamix_5200_Classic_Blender.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Vitamix_5200_Classic_Blender.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Anna Powell",
+          "source": "Wikimedia Commons",
+          "query": "Vitamix 5200 Blender"
+        }
       },
       {
         "listing": {
@@ -297,7 +317,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "ARCTERYX-BETA"
+          "match_key": "ARCTERYX-BETA",
+          "image_url": ""
         },
         "estimate": {
           "value": 330.26,
@@ -392,7 +413,8 @@
             "days_ago": 73,
             "match_key": "ARCTERYX-BETA"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -405,7 +427,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "NSW-OLED"
+          "match_key": "NSW-OLED",
+          "image_url": ""
         },
         "estimate": {
           "value": 229.56,
@@ -484,7 +507,15 @@
             "days_ago": 10,
             "match_key": "NSW-OLED"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Switch-Console-Docked-wJoyConRB.jpg/500px-Nintendo-Switch-Console-Docked-wJoyConRB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+          "license": "Public domain",
+          "author": "Evan-Amos",
+          "source": "Wikimedia Commons",
+          "query": "Nintendo Switch OLED"
+        }
       },
       {
         "listing": {
@@ -497,7 +528,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "SONY-WH1000XM4"
+          "match_key": "SONY-WH1000XM4",
+          "image_url": ""
         },
         "estimate": {
           "value": 144.7,
@@ -584,7 +616,8 @@
             "days_ago": 25,
             "match_key": "SONY-WH1000XM4"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -597,7 +630,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "DYSON-V8"
+          "match_key": "DYSON-V8",
+          "image_url": ""
         },
         "estimate": {
           "value": 148.81,
@@ -660,7 +694,15 @@
             "days_ago": 51,
             "match_key": "DYSON-V8"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Dyson_V8_handstick_vacuum.jpg/500px-Dyson_V8_handstick_vacuum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Dyson_V8_handstick_vacuum.jpg",
+          "license": "CC BY 2.0",
+          "author": "\"Your Best Digs\"",
+          "source": "Wikimedia Commons",
+          "query": "Dyson V8 Cordless Vacuum"
+        }
       },
       {
         "listing": {
@@ -673,7 +715,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "GARMIN-245"
+          "match_key": "GARMIN-245",
+          "image_url": ""
         },
         "estimate": {
           "value": 117.98,
@@ -744,7 +787,8 @@
             "days_ago": 52,
             "match_key": "GARMIN-245"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -757,7 +801,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "AIRPODS-PRO2"
+          "match_key": "AIRPODS-PRO2",
+          "image_url": ""
         },
         "estimate": {
           "value": 139.99,
@@ -844,7 +889,15 @@
             "days_ago": 9,
             "match_key": "AIRPODS-PRO2"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt%2C_Rotterdam-Centrum%2C_Rotterdam_%282021%29_01.jpg/500px-Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt%2C_Rotterdam-Centrum%2C_Rotterdam_%282021%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt,_Rotterdam-Centrum,_Rotterdam_(2021)_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 International.(Want to use this image?)Origina",
+          "source": "Wikimedia Commons",
+          "query": "Apple AirPods Pro"
+        }
       },
       {
         "listing": {
@@ -857,7 +910,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "KA-ARTISAN"
+          "match_key": "KA-ARTISAN",
+          "image_url": ""
         },
         "estimate": {
           "value": 210.43,
@@ -928,7 +982,15 @@
             "days_ago": 41,
             "match_key": "KA-ARTISAN"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Red_KitchenAid_Artisan.jpg/500px-Red_KitchenAid_Artisan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Red_KitchenAid_Artisan.jpg",
+          "license": "CC BY-SA 2.0",
+          "author": "BenFrantzDale",
+          "source": "Wikimedia Commons",
+          "query": "KitchenAid Artisan Stand Mixer"
+        }
       },
       {
         "listing": {
@@ -941,7 +1003,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "CANON-50MM"
+          "match_key": "CANON-50MM",
+          "image_url": ""
         },
         "estimate": {
           "value": 100.6,
@@ -1036,7 +1099,15 @@
             "days_ago": 20,
             "match_key": "CANON-50MM"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Canon_50mm_1.8_mm_-_IMG_5029.jpg/500px-Canon_50mm_1.8_mm_-_IMG_5029.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Canon_50mm_1.8_mm_-_IMG_5029.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Bijay Chaurasia",
+          "source": "Wikimedia Commons",
+          "query": "Canon EF 50mm STM"
+        }
       },
       {
         "listing": {
@@ -1049,7 +1120,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "POKE-ETB"
+          "match_key": "POKE-ETB",
+          "image_url": ""
         },
         "estimate": {
           "value": 56.78,
@@ -1136,7 +1208,8 @@
             "days_ago": 61,
             "match_key": "POKE-ETB"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -1149,7 +1222,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Pasadena, CA",
-          "match_key": ""
+          "match_key": "",
+          "image_url": ""
         },
         "estimate": {
           "value": 0.0,
@@ -1170,7 +1244,15 @@
           "No matching sold comps found"
         ],
         "max_buy": 0.0,
-        "comps": []
+        "comps": [],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Brass_kerosene_lamp.jpg/500px-Brass_kerosene_lamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Brass_kerosene_lamp.jpg",
+          "license": "CC0",
+          "author": "W.carter",
+          "source": "Wikimedia Commons",
+          "query": "Brass Table Lamp"
+        }
       }
     ],
     "mercari": [
@@ -1185,7 +1267,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "LEGO-75192"
+          "match_key": "LEGO-75192",
+          "image_url": ""
         },
         "estimate": {
           "value": 726.2,
@@ -1264,7 +1347,8 @@
             "days_ago": 32,
             "match_key": "LEGO-75192"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -1277,7 +1361,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "PATA-NANO"
+          "match_key": "PATA-NANO",
+          "image_url": ""
         },
         "estimate": {
           "value": 89.3,
@@ -1340,7 +1425,15 @@
             "days_ago": 22,
             "match_key": "PATA-NANO"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg/500px-Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Patagonia_Nano-Puff_Jacket_(51011161655).jpg",
+          "license": "CC BY 2.0",
+          "author": "ajay_suresh",
+          "source": "Wikimedia Commons",
+          "query": "Patagonia Nano Puff Jacket"
+        }
       },
       {
         "listing": {
@@ -1353,7 +1446,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "VITAMIX-5200"
+          "match_key": "VITAMIX-5200",
+          "image_url": ""
         },
         "estimate": {
           "value": 169.84,
@@ -1448,7 +1542,15 @@
             "days_ago": 44,
             "match_key": "VITAMIX-5200"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Vitamix_5200_Classic_Blender.jpg/500px-Vitamix_5200_Classic_Blender.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Vitamix_5200_Classic_Blender.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Anna Powell",
+          "source": "Wikimedia Commons",
+          "query": "Vitamix 5200 Blender"
+        }
       },
       {
         "listing": {
@@ -1461,7 +1563,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "ARCTERYX-BETA"
+          "match_key": "ARCTERYX-BETA",
+          "image_url": ""
         },
         "estimate": {
           "value": 330.26,
@@ -1556,7 +1659,8 @@
             "days_ago": 73,
             "match_key": "ARCTERYX-BETA"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -1569,7 +1673,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "NSW-OLED"
+          "match_key": "NSW-OLED",
+          "image_url": ""
         },
         "estimate": {
           "value": 229.56,
@@ -1648,7 +1753,15 @@
             "days_ago": 10,
             "match_key": "NSW-OLED"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Switch-Console-Docked-wJoyConRB.jpg/500px-Nintendo-Switch-Console-Docked-wJoyConRB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+          "license": "Public domain",
+          "author": "Evan-Amos",
+          "source": "Wikimedia Commons",
+          "query": "Nintendo Switch OLED"
+        }
       },
       {
         "listing": {
@@ -1661,7 +1774,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "SONY-WH1000XM4"
+          "match_key": "SONY-WH1000XM4",
+          "image_url": ""
         },
         "estimate": {
           "value": 144.7,
@@ -1748,7 +1862,8 @@
             "days_ago": 25,
             "match_key": "SONY-WH1000XM4"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -1761,7 +1876,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "DYSON-V8"
+          "match_key": "DYSON-V8",
+          "image_url": ""
         },
         "estimate": {
           "value": 148.81,
@@ -1824,7 +1940,15 @@
             "days_ago": 51,
             "match_key": "DYSON-V8"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Dyson_V8_handstick_vacuum.jpg/500px-Dyson_V8_handstick_vacuum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Dyson_V8_handstick_vacuum.jpg",
+          "license": "CC BY 2.0",
+          "author": "\"Your Best Digs\"",
+          "source": "Wikimedia Commons",
+          "query": "Dyson V8 Cordless Vacuum"
+        }
       },
       {
         "listing": {
@@ -1837,7 +1961,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "GARMIN-245"
+          "match_key": "GARMIN-245",
+          "image_url": ""
         },
         "estimate": {
           "value": 117.98,
@@ -1908,7 +2033,8 @@
             "days_ago": 52,
             "match_key": "GARMIN-245"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -1921,7 +2047,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "AIRPODS-PRO2"
+          "match_key": "AIRPODS-PRO2",
+          "image_url": ""
         },
         "estimate": {
           "value": 139.99,
@@ -2008,7 +2135,15 @@
             "days_ago": 9,
             "match_key": "AIRPODS-PRO2"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt%2C_Rotterdam-Centrum%2C_Rotterdam_%282021%29_01.jpg/500px-Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt%2C_Rotterdam-Centrum%2C_Rotterdam_%282021%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt,_Rotterdam-Centrum,_Rotterdam_(2021)_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 International.(Want to use this image?)Origina",
+          "source": "Wikimedia Commons",
+          "query": "Apple AirPods Pro"
+        }
       },
       {
         "listing": {
@@ -2021,7 +2156,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "KA-ARTISAN"
+          "match_key": "KA-ARTISAN",
+          "image_url": ""
         },
         "estimate": {
           "value": 210.43,
@@ -2092,7 +2228,15 @@
             "days_ago": 41,
             "match_key": "KA-ARTISAN"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Red_KitchenAid_Artisan.jpg/500px-Red_KitchenAid_Artisan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Red_KitchenAid_Artisan.jpg",
+          "license": "CC BY-SA 2.0",
+          "author": "BenFrantzDale",
+          "source": "Wikimedia Commons",
+          "query": "KitchenAid Artisan Stand Mixer"
+        }
       },
       {
         "listing": {
@@ -2105,7 +2249,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "CANON-50MM"
+          "match_key": "CANON-50MM",
+          "image_url": ""
         },
         "estimate": {
           "value": 100.6,
@@ -2200,7 +2345,15 @@
             "days_ago": 20,
             "match_key": "CANON-50MM"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Canon_50mm_1.8_mm_-_IMG_5029.jpg/500px-Canon_50mm_1.8_mm_-_IMG_5029.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Canon_50mm_1.8_mm_-_IMG_5029.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Bijay Chaurasia",
+          "source": "Wikimedia Commons",
+          "query": "Canon EF 50mm STM"
+        }
       },
       {
         "listing": {
@@ -2213,7 +2366,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "POKE-ETB"
+          "match_key": "POKE-ETB",
+          "image_url": ""
         },
         "estimate": {
           "value": 56.78,
@@ -2300,7 +2454,8 @@
             "days_ago": 61,
             "match_key": "POKE-ETB"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -2313,7 +2468,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Pasadena, CA",
-          "match_key": ""
+          "match_key": "",
+          "image_url": ""
         },
         "estimate": {
           "value": 0.0,
@@ -2334,7 +2490,15 @@
           "No matching sold comps found"
         ],
         "max_buy": 0.0,
-        "comps": []
+        "comps": [],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Brass_kerosene_lamp.jpg/500px-Brass_kerosene_lamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Brass_kerosene_lamp.jpg",
+          "license": "CC0",
+          "author": "W.carter",
+          "source": "Wikimedia Commons",
+          "query": "Brass Table Lamp"
+        }
       }
     ],
     "poshmark": [
@@ -2349,7 +2513,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "LEGO-75192"
+          "match_key": "LEGO-75192",
+          "image_url": ""
         },
         "estimate": {
           "value": 726.2,
@@ -2428,7 +2593,8 @@
             "days_ago": 32,
             "match_key": "LEGO-75192"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -2441,7 +2607,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "PATA-NANO"
+          "match_key": "PATA-NANO",
+          "image_url": ""
         },
         "estimate": {
           "value": 89.3,
@@ -2504,7 +2671,15 @@
             "days_ago": 22,
             "match_key": "PATA-NANO"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg/500px-Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Patagonia_Nano-Puff_Jacket_(51011161655).jpg",
+          "license": "CC BY 2.0",
+          "author": "ajay_suresh",
+          "source": "Wikimedia Commons",
+          "query": "Patagonia Nano Puff Jacket"
+        }
       },
       {
         "listing": {
@@ -2517,7 +2692,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "VITAMIX-5200"
+          "match_key": "VITAMIX-5200",
+          "image_url": ""
         },
         "estimate": {
           "value": 169.84,
@@ -2612,7 +2788,15 @@
             "days_ago": 44,
             "match_key": "VITAMIX-5200"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Vitamix_5200_Classic_Blender.jpg/500px-Vitamix_5200_Classic_Blender.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Vitamix_5200_Classic_Blender.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Anna Powell",
+          "source": "Wikimedia Commons",
+          "query": "Vitamix 5200 Blender"
+        }
       },
       {
         "listing": {
@@ -2625,7 +2809,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "ARCTERYX-BETA"
+          "match_key": "ARCTERYX-BETA",
+          "image_url": ""
         },
         "estimate": {
           "value": 330.26,
@@ -2720,7 +2905,8 @@
             "days_ago": 73,
             "match_key": "ARCTERYX-BETA"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -2733,7 +2919,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "NSW-OLED"
+          "match_key": "NSW-OLED",
+          "image_url": ""
         },
         "estimate": {
           "value": 229.56,
@@ -2812,7 +2999,15 @@
             "days_ago": 10,
             "match_key": "NSW-OLED"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Switch-Console-Docked-wJoyConRB.jpg/500px-Nintendo-Switch-Console-Docked-wJoyConRB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+          "license": "Public domain",
+          "author": "Evan-Amos",
+          "source": "Wikimedia Commons",
+          "query": "Nintendo Switch OLED"
+        }
       },
       {
         "listing": {
@@ -2825,7 +3020,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "SONY-WH1000XM4"
+          "match_key": "SONY-WH1000XM4",
+          "image_url": ""
         },
         "estimate": {
           "value": 144.7,
@@ -2912,7 +3108,8 @@
             "days_ago": 25,
             "match_key": "SONY-WH1000XM4"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -2925,7 +3122,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "DYSON-V8"
+          "match_key": "DYSON-V8",
+          "image_url": ""
         },
         "estimate": {
           "value": 148.81,
@@ -2988,7 +3186,15 @@
             "days_ago": 51,
             "match_key": "DYSON-V8"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Dyson_V8_handstick_vacuum.jpg/500px-Dyson_V8_handstick_vacuum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Dyson_V8_handstick_vacuum.jpg",
+          "license": "CC BY 2.0",
+          "author": "\"Your Best Digs\"",
+          "source": "Wikimedia Commons",
+          "query": "Dyson V8 Cordless Vacuum"
+        }
       },
       {
         "listing": {
@@ -3001,7 +3207,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "GARMIN-245"
+          "match_key": "GARMIN-245",
+          "image_url": ""
         },
         "estimate": {
           "value": 117.98,
@@ -3072,7 +3279,8 @@
             "days_ago": 52,
             "match_key": "GARMIN-245"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -3085,7 +3293,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "AIRPODS-PRO2"
+          "match_key": "AIRPODS-PRO2",
+          "image_url": ""
         },
         "estimate": {
           "value": 139.99,
@@ -3172,7 +3381,15 @@
             "days_ago": 9,
             "match_key": "AIRPODS-PRO2"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt%2C_Rotterdam-Centrum%2C_Rotterdam_%282021%29_01.jpg/500px-Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt%2C_Rotterdam-Centrum%2C_Rotterdam_%282021%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt,_Rotterdam-Centrum,_Rotterdam_(2021)_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 International.(Want to use this image?)Origina",
+          "source": "Wikimedia Commons",
+          "query": "Apple AirPods Pro"
+        }
       },
       {
         "listing": {
@@ -3185,7 +3402,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "KA-ARTISAN"
+          "match_key": "KA-ARTISAN",
+          "image_url": ""
         },
         "estimate": {
           "value": 210.43,
@@ -3256,7 +3474,15 @@
             "days_ago": 41,
             "match_key": "KA-ARTISAN"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Red_KitchenAid_Artisan.jpg/500px-Red_KitchenAid_Artisan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Red_KitchenAid_Artisan.jpg",
+          "license": "CC BY-SA 2.0",
+          "author": "BenFrantzDale",
+          "source": "Wikimedia Commons",
+          "query": "KitchenAid Artisan Stand Mixer"
+        }
       },
       {
         "listing": {
@@ -3269,7 +3495,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "CANON-50MM"
+          "match_key": "CANON-50MM",
+          "image_url": ""
         },
         "estimate": {
           "value": 100.6,
@@ -3364,7 +3591,15 @@
             "days_ago": 20,
             "match_key": "CANON-50MM"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Canon_50mm_1.8_mm_-_IMG_5029.jpg/500px-Canon_50mm_1.8_mm_-_IMG_5029.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Canon_50mm_1.8_mm_-_IMG_5029.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Bijay Chaurasia",
+          "source": "Wikimedia Commons",
+          "query": "Canon EF 50mm STM"
+        }
       },
       {
         "listing": {
@@ -3377,7 +3612,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "POKE-ETB"
+          "match_key": "POKE-ETB",
+          "image_url": ""
         },
         "estimate": {
           "value": 56.78,
@@ -3464,7 +3700,8 @@
             "days_ago": 61,
             "match_key": "POKE-ETB"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -3477,7 +3714,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Pasadena, CA",
-          "match_key": ""
+          "match_key": "",
+          "image_url": ""
         },
         "estimate": {
           "value": 0.0,
@@ -3498,7 +3736,15 @@
           "No matching sold comps found"
         ],
         "max_buy": 0.0,
-        "comps": []
+        "comps": [],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Brass_kerosene_lamp.jpg/500px-Brass_kerosene_lamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Brass_kerosene_lamp.jpg",
+          "license": "CC0",
+          "author": "W.carter",
+          "source": "Wikimedia Commons",
+          "query": "Brass Table Lamp"
+        }
       }
     ],
     "facebook": [
@@ -3513,7 +3759,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "LEGO-75192"
+          "match_key": "LEGO-75192",
+          "image_url": ""
         },
         "estimate": {
           "value": 726.2,
@@ -3592,7 +3839,8 @@
             "days_ago": 32,
             "match_key": "LEGO-75192"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -3605,7 +3853,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "PATA-NANO"
+          "match_key": "PATA-NANO",
+          "image_url": ""
         },
         "estimate": {
           "value": 89.3,
@@ -3668,7 +3917,15 @@
             "days_ago": 22,
             "match_key": "PATA-NANO"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg/500px-Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Patagonia_Nano-Puff_Jacket_(51011161655).jpg",
+          "license": "CC BY 2.0",
+          "author": "ajay_suresh",
+          "source": "Wikimedia Commons",
+          "query": "Patagonia Nano Puff Jacket"
+        }
       },
       {
         "listing": {
@@ -3681,7 +3938,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "VITAMIX-5200"
+          "match_key": "VITAMIX-5200",
+          "image_url": ""
         },
         "estimate": {
           "value": 169.84,
@@ -3776,7 +4034,15 @@
             "days_ago": 44,
             "match_key": "VITAMIX-5200"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Vitamix_5200_Classic_Blender.jpg/500px-Vitamix_5200_Classic_Blender.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Vitamix_5200_Classic_Blender.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Anna Powell",
+          "source": "Wikimedia Commons",
+          "query": "Vitamix 5200 Blender"
+        }
       },
       {
         "listing": {
@@ -3789,7 +4055,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "NSW-OLED"
+          "match_key": "NSW-OLED",
+          "image_url": ""
         },
         "estimate": {
           "value": 229.56,
@@ -3868,7 +4135,15 @@
             "days_ago": 10,
             "match_key": "NSW-OLED"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Switch-Console-Docked-wJoyConRB.jpg/500px-Nintendo-Switch-Console-Docked-wJoyConRB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+          "license": "Public domain",
+          "author": "Evan-Amos",
+          "source": "Wikimedia Commons",
+          "query": "Nintendo Switch OLED"
+        }
       },
       {
         "listing": {
@@ -3881,7 +4156,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "ARCTERYX-BETA"
+          "match_key": "ARCTERYX-BETA",
+          "image_url": ""
         },
         "estimate": {
           "value": 330.26,
@@ -3976,7 +4252,8 @@
             "days_ago": 73,
             "match_key": "ARCTERYX-BETA"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -3989,7 +4266,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "SONY-WH1000XM4"
+          "match_key": "SONY-WH1000XM4",
+          "image_url": ""
         },
         "estimate": {
           "value": 144.7,
@@ -4076,7 +4354,8 @@
             "days_ago": 25,
             "match_key": "SONY-WH1000XM4"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -4089,7 +4368,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "DYSON-V8"
+          "match_key": "DYSON-V8",
+          "image_url": ""
         },
         "estimate": {
           "value": 148.81,
@@ -4152,7 +4432,15 @@
             "days_ago": 51,
             "match_key": "DYSON-V8"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Dyson_V8_handstick_vacuum.jpg/500px-Dyson_V8_handstick_vacuum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Dyson_V8_handstick_vacuum.jpg",
+          "license": "CC BY 2.0",
+          "author": "\"Your Best Digs\"",
+          "source": "Wikimedia Commons",
+          "query": "Dyson V8 Cordless Vacuum"
+        }
       },
       {
         "listing": {
@@ -4165,7 +4453,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "GARMIN-245"
+          "match_key": "GARMIN-245",
+          "image_url": ""
         },
         "estimate": {
           "value": 117.98,
@@ -4236,7 +4525,8 @@
             "days_ago": 52,
             "match_key": "GARMIN-245"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -4249,7 +4539,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "AIRPODS-PRO2"
+          "match_key": "AIRPODS-PRO2",
+          "image_url": ""
         },
         "estimate": {
           "value": 139.99,
@@ -4336,7 +4627,15 @@
             "days_ago": 9,
             "match_key": "AIRPODS-PRO2"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt%2C_Rotterdam-Centrum%2C_Rotterdam_%282021%29_01.jpg/500px-Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt%2C_Rotterdam-Centrum%2C_Rotterdam_%282021%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Apple_AirPods_and_Apple_AirPods_Pro_at_the_Media_Markt,_Rotterdam-Centrum,_Rotterdam_(2021)_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 International.(Want to use this image?)Origina",
+          "source": "Wikimedia Commons",
+          "query": "Apple AirPods Pro"
+        }
       },
       {
         "listing": {
@@ -4349,7 +4648,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "KA-ARTISAN"
+          "match_key": "KA-ARTISAN",
+          "image_url": ""
         },
         "estimate": {
           "value": 210.43,
@@ -4420,7 +4720,15 @@
             "days_ago": 41,
             "match_key": "KA-ARTISAN"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Red_KitchenAid_Artisan.jpg/500px-Red_KitchenAid_Artisan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Red_KitchenAid_Artisan.jpg",
+          "license": "CC BY-SA 2.0",
+          "author": "BenFrantzDale",
+          "source": "Wikimedia Commons",
+          "query": "KitchenAid Artisan Stand Mixer"
+        }
       },
       {
         "listing": {
@@ -4433,7 +4741,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "CANON-50MM"
+          "match_key": "CANON-50MM",
+          "image_url": ""
         },
         "estimate": {
           "value": 100.6,
@@ -4528,7 +4837,15 @@
             "days_ago": 20,
             "match_key": "CANON-50MM"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Canon_50mm_1.8_mm_-_IMG_5029.jpg/500px-Canon_50mm_1.8_mm_-_IMG_5029.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Canon_50mm_1.8_mm_-_IMG_5029.jpg",
+          "license": "CC BY-SA 4.0",
+          "author": "Bijay Chaurasia",
+          "source": "Wikimedia Commons",
+          "query": "Canon EF 50mm STM"
+        }
       },
       {
         "listing": {
@@ -4541,7 +4858,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Los Angeles, CA",
-          "match_key": "POKE-ETB"
+          "match_key": "POKE-ETB",
+          "image_url": ""
         },
         "estimate": {
           "value": 56.78,
@@ -4628,7 +4946,8 @@
             "days_ago": 61,
             "match_key": "POKE-ETB"
           }
-        ]
+        ],
+        "image": null
       },
       {
         "listing": {
@@ -4641,7 +4960,8 @@
           "shipping_in": 0.0,
           "url": "",
           "location": "Pasadena, CA",
-          "match_key": ""
+          "match_key": "",
+          "image_url": ""
         },
         "estimate": {
           "value": 0.0,
@@ -4662,7 +4982,15 @@
           "No matching sold comps found"
         ],
         "max_buy": 0.0,
-        "comps": []
+        "comps": [],
+        "image": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Brass_kerosene_lamp.jpg/500px-Brass_kerosene_lamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Brass_kerosene_lamp.jpg",
+          "license": "CC0",
+          "author": "W.carter",
+          "source": "Wikimedia Commons",
+          "query": "Brass Table Lamp"
+        }
       }
     ]
   }

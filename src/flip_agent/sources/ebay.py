@@ -9,7 +9,7 @@ To implement:
   2. Put them in environment variables EBAY_CLIENT_ID / EBAY_CLIENT_SECRET
      (never commit them; .env is already in .gitignore).
   3. Use the Browse API's item_summary/search endpoint for active listings and
-     map each result to ``Listing``.
+     map each result to ``Listing`` (its image.imageUrl goes in ``image_url``).
   4. For comps, use whatever sold-data access your account has and map each
      result to ``Comp``.
 """

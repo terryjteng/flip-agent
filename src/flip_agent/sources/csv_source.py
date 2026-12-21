@@ -1,6 +1,6 @@
 """Load listings and comps from your own CSV files.
 
-listings CSV columns: id,title,category,price,source,condition,shipping_in,url,location,match_key
+listings CSV columns: id,title,category,price,source,condition,shipping_in,url,location,match_key,image_url
 comps CSV columns:    title,sold_price,condition,platform,days_ago,match_key
 Only id/title/price (listings) and title/sold_price (comps) are required.
 """

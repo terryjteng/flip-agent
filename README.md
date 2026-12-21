@@ -67,7 +67,7 @@ Global options: `--config path.toml`. Source options: `--source sample|csv|ebay`
 | `csv` | Ready | `--source csv --listings mine.csv --comps sold.csv` |
 | `ebay` | Stub | Needs your own eBay developer keys; see `src/flip_agent/sources/ebay.py` |
 
-**CSV columns.** Listings: `id,title,price` are required; `category,source,condition,shipping_in,url,location,match_key` are optional. Comps: `title,sold_price` are required; `condition,platform,days_ago,match_key` are optional.
+**CSV columns.** Listings: `id,title,price` are required; `category,source,condition,shipping_in,url,location,match_key,image_url` are optional. Comps: `title,sold_price` are required; `condition,platform,days_ago,match_key` are optional.
 
 To add a source, subclass `Source` in `src/flip_agent/sources/`, implement `listings()` and `comps()`, and register it in `SOURCES`.
 
@@ -85,6 +85,12 @@ cd dashboard
 npm install
 npm run dev                               # http://localhost:5173
 ```
+
+**Budget.** Set a starting budget, a total spend cap for this round, a per-item cap, and an optional item limit. The dashboard fills that budget with suggested buys in score order, tags each one "In budget" or why it was skipped, and shows the cash left over, projected profit, and your budget after everything sells. The settings are saved in your browser.
+
+**Where to buy and sell.** Every item lists places to buy it: the listing itself, then searches on eBay (Buy It Now, cheapest first), FB Marketplace, OfferUp, Craigslist, Mercari and ShopGoodwill. It also lists the profit from selling on each platform, with the best one marked. "Best per item" evaluates each item on its most profitable platform. FB Marketplace is local pickup with no fees or shipping, so it usually wins on paper.
+
+**Photos.** A listing's `image_url` is used when it has one. Otherwise the export script looks for a freely licensed photo by title on Openverse and Wikimedia Commons (commercial-use licenses only), and the dashboard marks it Stock and credits it. A photo is only used when its name matches the item's key words and model numbers, so some items show a category icon instead. Results are cached in `dashboard/scripts/image_cache.json`; pass `--refresh-images` to search again or `--no-images` to skip it.
 
 The export script takes the same `--source csv --listings ... --comps ...` and `--config` options as `scan`. Use **Open scan file** in the dashboard to view any export without rebuilding. To deploy on Vercel, set the project's root directory to `dashboard`.
 
