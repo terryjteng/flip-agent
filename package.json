@@ -1,0 +1,11 @@
+{
+  "name": "flip-agent",
+  "private": true,
+  "description": "Vercel deployment: the dashboard (dashboard/), the Python API (api/) and the password gate (middleware.ts).",
+  "scripts": {
+    "build": "npm --prefix dashboard ci && npm --prefix dashboard run build"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.9.9"
+  }
+}

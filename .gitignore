@@ -10,3 +10,6 @@ dist/
 flip-agent.toml
 .env
 .vscode/
+node_modules/
+.vercel/
+.env.*

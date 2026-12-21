@@ -32,6 +32,8 @@ const SOURCE_SEARCH = {
   ebay: (t) => `https://www.ebay.com/sch/i.html?_nkw=${q(t)}`,
   mercari: (t) => `https://www.mercari.com/search/?keyword=${q(t)}`,
   poshmark: (t) => `https://poshmark.com/search?query=${q(t)}`,
+  aliexpress: (t) => `https://www.aliexpress.us/w/wholesale-${encodeURIComponent(t.replace(/\s+/g, "-"))}.html`,
+  temu: (t) => `https://www.temu.com/search_result.html?search_key=${q(t)}`,
 };
 
 const SOURCE_LABEL = {
@@ -42,6 +44,10 @@ const SOURCE_LABEL = {
   ebay: "eBay",
   mercari: "Mercari",
   poshmark: "Poshmark",
+  aliexpress: "AliExpress",
+  temu: "Temu",
+  wholesale: "Wholesale",
+  import: "Imported",
 };
 
 export const sourceLabel = (source) =>
@@ -58,6 +64,8 @@ export function listingLink(listing) {
 }
 
 const BUY_ELSEWHERE = [
+  ["aliexpress", (t) => SOURCE_SEARCH.aliexpress(t)],
+  ["temu", (t) => SOURCE_SEARCH.temu(t)],
   ["ebay", (t) => `https://www.ebay.com/sch/i.html?_nkw=${q(t)}&LH_BIN=1&_sop=15`],
   ["facebook", SOURCE_SEARCH.facebook],
   ["offerup", SOURCE_SEARCH.offerup],
@@ -66,16 +74,23 @@ const BUY_ELSEWHERE = [
   ["goodwill", SOURCE_SEARCH.goodwill],
 ];
 
-/** Every place to buy it: the listing itself first, then searches on other
- * marketplaces (eBay is Buy It Now, cheapest first). */
+/** Short search text for a long marketplace title. */
+export function searchText(title) {
+  return title.split(/\s+/).slice(0, 7).join(" ");
+}
+
+/** The listing itself (a direct link when it has a URL), then searches for the
+ * same item on other marketplaces to compare prices (eBay is Buy It Now,
+ * cheapest first). */
 export function buyLinks(listing) {
   const own = listingLink(listing);
-  const others = BUY_ELSEWHERE.filter(([id]) => id !== listing.source).map(([id, search]) => ({
+  const text = searchText(listing.title);
+  const compare = BUY_ELSEWHERE.filter(([id]) => id !== listing.source).map(([id, search]) => ({
     id,
     label: sourceLabel(id),
-    href: search(listing.title, listing.location),
+    href: search(text, listing.location),
   }));
-  return [{ id: listing.source, label: own.label, href: own.href, primary: true }, ...others];
+  return { own: { ...own, id: listing.source }, compare };
 }
 
 /** Recently sold listings for a title, to check the resale estimate. */

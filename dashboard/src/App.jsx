@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import FindPanel from "./FindPanel";
 import { buyLinks, sellLink, soldLink, sourceLabel } from "./links";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -8,7 +9,11 @@ const money = (x) =>
   x == null ? "–" : `${x < 0 ? "-" : ""}$${Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const money0 = (x) => `${x < 0 ? "-" : ""}$${Math.abs(Math.round(x)).toLocaleString("en-US")}`;
 const pct = (x) => `${Math.round(x * 100)}%`;
-const totalCost = (l) => l.price + l.shipping_in;
+const unitCost = (l) => l.price + l.shipping_in;
+const qty = (l) => l.quantity || 1;
+// A row is one listing; a lot or wholesale order buys `quantity` units of it.
+const lotCost = (l) => unitCost(l) * qty(l);
+const lotProfit = (r) => r.profit * qty(r.listing);
 
 const PLATFORMS = [
   { id: "ebay", label: "eBay" },
@@ -39,7 +44,7 @@ const CONF_STYLE = {
   none: "text-k8-muted",
 };
 
-const CATEGORY_ICON = { electronics: "🎧", home: "🏠", clothing: "🧥", toys: "🧸" };
+const CATEGORY_ICON = { electronics: "🎧", home: "🏠", clothing: "🧥", toys: "🧸", accessories: "💍", beauty: "💄" };
 
 const SORTS = {
   score: (a, b) => b.score - a.score,
@@ -69,8 +74,8 @@ function planBuys(buys, budget) {
   let spent = 0;
   let count = 0;
   for (const r of [...buys].sort(SORTS.score)) {
-    const cost = totalCost(r.listing);
-    if (budget.perItemCap && cost > budget.perItemCap) status[r.listing.id] = { ok: false, why: "Over per-item cap" };
+    const cost = lotCost(r.listing);
+    if (budget.perItemCap && unitCost(r.listing) > budget.perItemCap) status[r.listing.id] = { ok: false, why: "Over per-item cap" };
     else if (budget.maxItems && count >= budget.maxItems) status[r.listing.id] = { ok: false, why: "Over item limit" };
     else if (spent + cost > limit) status[r.listing.id] = { ok: false, why: "Over spend cap" };
     else {
@@ -80,7 +85,7 @@ function planBuys(buys, budget) {
     }
   }
   const planned = buys.filter((r) => status[r.listing.id]?.ok);
-  const profit = planned.reduce((s, r) => s + r.profit, 0);
+  const profit = planned.reduce((s, r) => s + lotProfit(r), 0);
   return { status, spent, limit, count, profit, planned };
 }
 
@@ -171,7 +176,7 @@ function BudgetPanel({ budget, setBudget, plan, buys }) {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MoneyInput label="Starting budget" hint="Cash set aside for flipping" value={budget.bankroll} onChange={set("bankroll")} />
         <MoneyInput label="Total spend cap" hint="Most to spend this round" value={budget.spendCap} onChange={set("spendCap")} />
-        <MoneyInput label="Per-item cap" hint="Skip anything pricier" value={budget.perItemCap} onChange={set("perItemCap")} />
+        <MoneyInput label="Per-item cap" hint="Skip anything pricier per unit" value={budget.perItemCap} onChange={set("perItemCap")} />
         <MoneyInput label="Max items" hint="Leave blank for no limit" value={budget.maxItems} onChange={set("maxItems")} placeholder="items" />
       </div>
 
@@ -235,19 +240,22 @@ function Photo({ image, category, title }) {
   );
 }
 
-function Metric({ label, value, accent }) {
+function Metric({ label, value, accent, sub, title }) {
   return (
-    <div>
+    <div title={title}>
       <div className="text-[11px] uppercase tracking-wide text-k8-muted">{label}</div>
       <div className={`text-sm font-semibold tabular-nums ${accent || "text-k8-white"}`}>{value}</div>
+      {sub && <div className="text-[10px] tabular-nums text-k8-muted">{sub}</div>}
     </div>
   );
 }
 
 function ItemRow({ r, sellOptions, plan, expanded, onToggle }) {
   const l = r.listing;
-  const buys = buyLinks(l);
+  const { own, compare } = buyLinks(l);
   const hasEstimate = r.estimate.confidence !== "none";
+  const n = qty(l);
+  const asking = r.estimate.basis === "asking";
   const best = sellOptions.reduce((a, b) => (b.profit > a.profit ? b : a), sellOptions[0]);
 
   return (
@@ -273,7 +281,7 @@ function ItemRow({ r, sellOptions, plan, expanded, onToggle }) {
               <span className="text-xs capitalize text-k8-muted">· {l.category}</span>
             </div>
             <a
-              href={buys[0].href}
+              href={own.href}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-1.5 block truncate text-base font-semibold text-k8-white hover:text-k8-purpleLight"
@@ -282,7 +290,8 @@ function ItemRow({ r, sellOptions, plan, expanded, onToggle }) {
               {l.title}
             </a>
             <div className="mt-0.5 text-xs text-k8-mutedLight">
-              {sourceLabel(l.source)} · {l.location || "no location"} · {l.condition}
+              {sourceLabel(l.source)}
+              {l.seller ? ` · ${l.seller}` : ""} · {l.location || "no location"} · {l.condition}
               {hasEstimate && (
                 <>
                   {" "}· Max to pay <span className="font-semibold tabular-nums text-k8-white">{money(r.max_buy)}</span>
@@ -292,9 +301,23 @@ function ItemRow({ r, sellOptions, plan, expanded, onToggle }) {
           </div>
 
           <div className="grid grid-cols-4 gap-x-5 gap-y-1 text-right md:min-w-[400px]">
-            <Metric label="Cost" value={money(totalCost(l))} />
-            <Metric label="Resale" value={hasEstimate ? money(r.estimate.value) : "–"} />
-            <Metric label="Profit" value={hasEstimate ? money(r.profit) : "–"} accent={!hasEstimate ? "" : r.profit > 0 ? "text-k8-green" : "text-k8-coral"} />
+            <Metric
+              label={n > 1 ? "Cost / unit" : "Cost"}
+              value={money(unitCost(l))}
+              sub={n > 1 ? `× ${n} = ${money(lotCost(l))}` : l.shipping_in ? `incl. ${money(l.shipping_in)} ship` : ""}
+            />
+            <Metric
+              label="Resale"
+              value={hasEstimate ? money(r.estimate.value) : "–"}
+              sub={hasEstimate ? (asking ? "from asking prices" : "from sold prices") : "no comps"}
+              title={asking ? "eBay sold data isn't available, so this is the low end of current asking prices" : undefined}
+            />
+            <Metric
+              label={n > 1 ? "Profit / unit" : "Profit"}
+              value={hasEstimate ? money(r.profit) : "–"}
+              sub={hasEstimate && n > 1 ? `lot ${money(lotProfit(r))}` : ""}
+              accent={!hasEstimate ? "" : r.profit > 0 ? "text-k8-green" : "text-k8-coral"}
+            />
             <Metric label="ROI" value={hasEstimate ? pct(r.roi) : "–"} accent={!hasEstimate ? "" : r.roi > 0 ? "text-k8-green" : "text-k8-coral"} />
           </div>
         </div>
@@ -303,10 +326,21 @@ function ItemRow({ r, sellOptions, plan, expanded, onToggle }) {
       <div className="space-y-2 border-t border-k8-border px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="w-12 shrink-0 text-[11px] uppercase tracking-wide text-k8-muted">Buy</span>
-          {buys.map((b) => (
-            <ExtLink key={b.id} href={b.href} primary={b.primary}>
+          <ExtLink href={own.href} primary title={own.direct ? "Opens this exact listing" : "No listing URL; searches for the item"}>
+            {own.direct ? `${own.label} · ${money(l.price)}` : own.label}
+          </ExtLink>
+          <span className="ml-1 text-[11px] text-k8-muted">Compare:</span>
+          {compare.map((b) => (
+            <a
+              key={b.id}
+              href={b.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`Search ${b.label} for this item`}
+              className="whitespace-nowrap text-xs text-k8-mutedLight underline decoration-k8-border underline-offset-2 hover:text-k8-white"
+            >
               {b.label}
-            </ExtLink>
+            </a>
           ))}
         </div>
         {hasEstimate && (
@@ -354,12 +388,15 @@ function Details({ r, sellOptions }) {
     <div className="space-y-5 border-t border-k8-border p-4">
       <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div>
-          <h4 className="mb-2 text-xs uppercase tracking-wide text-k8-muted">Profit math · {platformLabel(r.platform)}</h4>
+          <h4 className="mb-2 text-xs uppercase tracking-wide text-k8-muted">
+            Profit math · {platformLabel(r.platform)}
+            {qty(l) > 1 ? " · per unit" : ""}
+          </h4>
           <dl className="space-y-1 text-sm tabular-nums">
             <Line k="Est. resale" v={money(r.estimate.value)} />
             <Line k="Platform fees" v={money(-r.sale_fees)} />
             <Line k="Ship out" v={money(-r.shipping_out)} />
-            <Line k="Buy price + ship in" v={money(-totalCost(l))} />
+            <Line k="Buy price + ship in" v={money(-unitCost(l))} />
             <div className="my-1 border-t border-k8-border" />
             <Line k="Profit" v={money(r.profit)} strong />
           </dl>
@@ -417,18 +454,20 @@ function Details({ r, sellOptions }) {
       </div>
 
       <div className="min-w-0">
-        <h4 className="mb-2 text-xs uppercase tracking-wide text-k8-muted">Matched sold comps ({r.comps.length})</h4>
+        <h4 className="mb-2 text-xs uppercase tracking-wide text-k8-muted">
+          {r.estimate.basis === "asking" ? "Comparable eBay listings (asking prices)" : "Matched sold comps"} ({r.comps.length})
+        </h4>
         {r.comps.length === 0 ? (
-          <p className="text-sm text-k8-mutedLight">No sold items matched this listing.</p>
+          <p className="text-sm text-k8-mutedLight">No comparable items were found to price this against.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-[11px] uppercase tracking-wide text-k8-muted">
-                  <th className="pb-1 pr-3 font-medium">Sold item</th>
+                  <th className="pb-1 pr-3 font-medium">Item</th>
                   <th className="pb-1 pr-3 text-right font-medium">Price</th>
                   <th className="pb-1 pr-3 font-medium">Cond.</th>
-                  <th className="pb-1 pr-3 text-right font-medium">Sold</th>
+                  <th className="pb-1 pr-3 text-right font-medium">Status</th>
                   <th className="pb-1 font-medium" />
                 </tr>
               </thead>
@@ -440,10 +479,18 @@ function Details({ r, sellOptions }) {
                       <td className="max-w-[260px] truncate py-1.5 pr-3 text-k8-mutedLight" title={c.title}>{c.title}</td>
                       <td className="py-1.5 pr-3 text-right tabular-nums">{money(c.sold_price)}</td>
                       <td className="py-1.5 pr-3 capitalize text-k8-mutedLight">{c.condition}</td>
-                      <td className="whitespace-nowrap py-1.5 pr-3 text-right tabular-nums text-k8-mutedLight">{c.days_ago}d ago</td>
+                      <td className="whitespace-nowrap py-1.5 pr-3 text-right tabular-nums text-k8-mutedLight">
+                        {c.kind === "asking" ? "listed now" : `sold ${c.days_ago}d ago`}
+                      </td>
                       <td className="py-1.5 text-right">
-                        <a href={soldLink(c.title, c.platform)} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs text-k8-purpleLight hover:text-k8-white">
-                          {sourceLabel(c.platform)} ↗
+                        <a
+                          href={c.url || soldLink(c.title, c.platform)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={c.url ? "Open this listing" : "Search sold listings"}
+                          className="whitespace-nowrap text-xs text-k8-purpleLight hover:text-k8-white"
+                        >
+                          {c.url ? "View" : sourceLabel(c.platform)} ↗
                         </a>
                       </td>
                     </tr>
@@ -489,6 +536,7 @@ export default function App() {
   const [sort, setSort] = useState("score");
   const [expanded, setExpanded] = useState(() => decodeURIComponent(window.location.hash.slice(1)) || null);
   const [budget, setBudget] = useState(loadBudget);
+  const [busy, setBusy] = useState(false);
   const fileRef = useRef(null);
 
   useEffect(() => {
@@ -503,8 +551,13 @@ export default function App() {
     if (!json?.results || typeof json.results !== "object") {
       throw new Error(`${name} isn't a flip-agent scan export. Make one with dashboard/scripts/export_data.py.`);
     }
+    const p = json.results[json.default_platform] ? json.default_platform : Object.keys(json.results)[0];
     setData(json);
-    setPlatform(json.results[json.default_platform] ? json.default_platform : Object.keys(json.results)[0]);
+    setPlatform(p);
+    setQuery("");
+    setCategory("all");
+    // Fresh results open on the budget view when anything is a buy, else on everything found.
+    setDecision((json.results[p] || []).some((r) => r.decision === "BUY") ? "BUDGET" : "ALL");
     setError("");
   };
 
@@ -566,8 +619,8 @@ export default function App() {
   const counts = Object.fromEntries(
     DECISIONS.map((d) => [d.id, d.id === "ALL" ? base.length : d.id === "BUDGET" ? plan.count : base.filter((r) => r.decision === d.id).length])
   );
-  const allBuyCost = buys.reduce((s, r) => s + totalCost(r.listing), 0);
-  const allBuyProfit = buys.reduce((s, r) => s + r.profit, 0);
+  const allBuyCost = buys.reduce((s, r) => s + lotCost(r.listing), 0);
+  const allBuyProfit = buys.reduce((s, r) => s + lotProfit(r), 0);
 
   return (
     <div className="min-h-screen">
@@ -579,9 +632,13 @@ export default function App() {
           <div className="mr-auto">
             <h1 className="text-lg font-semibold leading-tight">Flip Agent</h1>
             <p className="text-xs text-k8-muted">
-              {data
-                ? `${data.source} data · scanned ${new Date(data.generated_at).toLocaleString()}`
-                : "Underpriced finds, resale estimates and profit after fees"}
+              {!data
+                ? "Underpriced finds, resale estimates and profit after fees"
+                : data.source === "live"
+                  ? `Live results for "${data.query}" · ${new Date(data.generated_at).toLocaleString()}`
+                  : data.source === "sample"
+                    ? "Demo data"
+                    : `Your ${data.source} items, priced ${new Date(data.generated_at).toLocaleString()}`}
             </p>
           </div>
           <button
@@ -597,13 +654,24 @@ export default function App() {
       <main className="mx-auto max-w-6xl px-4 py-6">
         {error && <div className="mb-4 rounded-xl border border-k8-coral/50 bg-k8-coral/10 px-4 py-3 text-sm text-k8-coral">{error}</div>}
 
+        <FindPanel onResult={(json) => load(json, "results")} busy={busy} setBusy={setBusy} />
+
         {!data && !error && <p className="text-k8-muted">Loading scan…</p>}
+
+        {data?.notes?.length > 0 && (
+          <div className="mb-5 rounded-xl border border-k8-border bg-k8-surface/60 px-4 py-3 text-xs text-k8-mutedLight">
+            <ul className="space-y-1">
+              {data.notes.map((n) => (
+                <li key={n}>• {n}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {data?.source === "sample" && (
           <div className="mb-5 rounded-xl border border-k8-amber/50 bg-k8-amber/10 px-4 py-3 text-sm text-k8-amber">
             <strong>Demo data, not real listings.</strong> These items and prices are made-up examples bundled with flip-agent, so
-            they won't match anything for sale. The buy links only search each marketplace for similar items. Connect a real
-            source to see live listings with direct links.
+            they won't match anything for sale. Search above to load real listings with exact prices and direct links.
           </div>
         )}
 
@@ -623,7 +691,7 @@ export default function App() {
 
             <section className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
               <Stat label="Suggested buys" value={buys.length} sub={`of ${base.length} listings${base.length < rows.length ? " shown" : " scanned"}`} accent="text-k8-green" />
-              <Stat label="Cost to buy all" value={money0(allBuyCost)} sub="price + inbound shipping" />
+              <Stat label="Cost to buy all" value={money0(allBuyCost)} sub="price + inbound shipping, all units" />
               <Stat label="Profit if all sell" value={money0(allBuyProfit)} sub="after fees and shipping" accent="text-k8-green" />
               <Stat
                 label="Return on all buys"
@@ -646,7 +714,7 @@ export default function App() {
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search items"
+                  placeholder="Filter results"
                   className="w-full rounded-xl border border-k8-border bg-k8-card px-3 py-1.5 text-sm text-k8-white placeholder:text-k8-muted focus:border-k8-purple focus:outline-none sm:w-44"
                 />
                 <select
@@ -697,10 +765,11 @@ export default function App() {
             </div>
 
             <p className="mt-8 text-xs leading-relaxed text-k8-muted">
-              Buy links open the listing when it has a saved URL, otherwise a search for the title on each marketplace (eBay shows
-              Buy It Now, cheapest first). Photos marked Stock come from Openverse or Wikimedia Commons, not the seller. The budget
-              fills with suggested buys in score order and is saved in this browser. Fee rates are approximate, so check each
-              marketplace's current fees before buying.
+              The Buy button opens the exact listing at the price shown; the Compare links search other marketplaces for the same
+              item. Resale estimates come from eBay: sold prices when your keys have sold-data access, otherwise the low end of
+              current asking prices. AliExpress prices exclude shipping, which is usually free but check at checkout. Prices change,
+              so confirm before buying. The budget fills with suggested buys in score order (whole lots for bulk items) and is
+              saved in this browser, as are your targets. Fee rates are approximate.
             </p>
           </>
         )}

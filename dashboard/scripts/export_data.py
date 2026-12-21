@@ -24,14 +24,11 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from flip_agent import __version__  # noqa: E402
-from flip_agent.agent import max_buy_price, scan  # noqa: E402
 from flip_agent.config import load_settings  # noqa: E402
-from flip_agent.pricing import match_comps  # noqa: E402
-from flip_agent.sources import SOURCES, get_source  # noqa: E402
+from flip_agent.report import PLATFORMS, build_report  # noqa: E402
+from flip_agent.sources import get_source  # noqa: E402
 from images import lookup_images  # noqa: E402
 
-PLATFORMS = ("ebay", "mercari", "poshmark", "facebook")
 DEFAULT_OUT = REPO / "dashboard" / "public" / "data" / "scan.json"
 
 
@@ -48,45 +45,16 @@ def build(args) -> dict:
     if args.images:
         need = [l.title for l in listings if not l.image_url]
         found = lookup_images(need, refresh=args.refresh_images) if need else {}
-        for l in listings:
-            if l.image_url:
-                images[l.id] = {"url": l.image_url, "source": "listing"}
-            elif found.get(l.title):
-                images[l.id] = found[l.title]
+        images = {l.id: found[l.title] for l in listings if not l.image_url and found.get(l.title)}
 
-    results = {}
-    for platform in PLATFORMS:
-        rows = []
-        for ev in scan(listings, comps, settings, platform):
-            d = ev.to_dict()
-            d["max_buy"] = max_buy_price(ev.listing, comps, settings, platform)
-            d["comps"] = [
-                c.__dict__ for c in match_comps(
-                    ev.listing, comps, settings.min_similarity, settings.max_comp_age_days
-                )
-            ]
-            d["image"] = images.get(ev.listing.id)
-            rows.append(d)
-        results[platform] = rows
-
-    return {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "version": __version__,
-        "source": args.source,
-        "default_platform": settings.sell_platform,
-        "targets": {
-            "min_profit": settings.min_profit,
-            "min_roi": settings.min_roi,
-            "watch_roi": settings.watch_roi,
-        },
-        "results": results,
-    }
+    return build_report([(l, comps) for l in listings], settings, source=args.source, images=images)
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--config")
-    p.add_argument("--source", choices=sorted(SOURCES), default="sample")
+    p.add_argument("--source", choices=["sample", "csv"], default="sample",
+                   help="live sources are searched from the dashboard instead")
     p.add_argument("--listings")
     p.add_argument("--comps")
     p.add_argument("-o", "--out", default=str(DEFAULT_OUT))

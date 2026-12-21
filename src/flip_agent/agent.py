@@ -40,6 +40,12 @@ def evaluate(
             f"{est.comp_count} comps, median ${est.value:,.2f} "
             f"(range ${est.low:,.2f}-${est.high:,.2f}), {est.confidence} confidence"
         )
+        if est.basis == "asking":
+            reasons[-1] = (
+                f"{est.comp_count} current listings, estimate ${est.value:,.2f} (low end of "
+                f"${est.low:,.2f}-${est.high:,.2f} asking prices), {est.confidence} confidence"
+            )
+            reasons.append("No sold prices available, so this assumes you undercut current listings")
         if profit >= s.min_profit and roi >= s.min_roi:
             decision = "BUY"
             reasons.append(f"Profit ${profit:,.2f} and ROI {roi:.0%} clear your targets")

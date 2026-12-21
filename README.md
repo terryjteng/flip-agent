@@ -12,7 +12,7 @@ BUY       50     Vitamix 5200 Blender                        $75.00   $169.84  $
 BUY       47     Arcteryx Beta AR Shell Jacket               $165.00  $330.26  $111.10  67%   high
 ```
 
-It runs right away on bundled sample data, needs no third-party packages, and is built so real marketplace data can be plugged in later.
+It searches real listings on eBay and AliExpress, prices anything you paste in from Temu or a wholesale price list, and needs no third-party Python packages. The table above is from the bundled **demo data**, which is made up and runs without any keys.
 
 ## Quick start
 
@@ -34,7 +34,7 @@ You can also run it without installing: `python -m flip_agent scan` from inside 
 ## How it decides
 
 1. **Match comps.** Sold items are matched to a listing by an exact `match_key` (such as a model number) when one exists, or otherwise by title similarity. Comps older than 90 days are dropped, and same-condition comps are preferred.
-2. **Estimate resale.** Takes the median sold price after trimming outliers, with a 25th–75th percentile range. Confidence is high, medium or low depending on comp count and spread.
+2. **Estimate resale.** Takes the median sold price after trimming outliers, with a 25th–75th percentile range. Confidence is high, medium or low depending on comp count and spread. When only asking prices of current listings are available (eBay without sold-data access), it uses the 25th percentile instead of the median and drops confidence a level, because asking prices run above sale prices and a quick sale means undercutting.
 3. **Profit math.** Profit = resale − platform fee − outbound shipping − (price + inbound shipping).
 4. **Decide.**
    - **BUY** when profit and ROI both clear your targets (by default $20 and 30%).
@@ -48,7 +48,7 @@ You can also run it without installing: `python -m flip_agent scan` from inside 
 
 | Command | What it does |
 |---|---|
-| `scan [-q text] [-c category] [--only buy\|watch\|pass] [-n N]` | Evaluate and rank every listing from a source |
+| `scan [-q text] [--max-price N] [-c category] [--only buy\|watch\|pass] [-n N]` | Evaluate and rank every listing from a source (with `--source ebay` or `aliexpress`, `-q` is the live search) |
 | `evaluate TITLE PRICE [--category] [--condition] [--shipping-in] [--match-key]` | Check one item you found |
 | `fees PRICE` | Compare what each platform takes |
 | `inv add TITLE COST [--category] [--source] [--date]` | Record a purchase |
@@ -57,7 +57,7 @@ You can also run it without installing: `python -m flip_agent scan` from inside 
 | `inv sell ID PRICE [--fees] [--shipping] [--platform]` | Mark an item sold (fees are calculated if omitted) |
 | `inv report [--json]` | Revenue, profit, ROI, capital tied up, average days to sell |
 
-Global options: `--config path.toml`. Source options: `--source sample|csv|ebay`, `--platform`, `--json`.
+Global options: `--config path.toml`. Source options: `--source sample|csv|ebay|aliexpress`, `--platform`, `--json`.
 
 ## Data sources
 
@@ -65,7 +65,20 @@ Global options: `--config path.toml`. Source options: `--source sample|csv|ebay`
 |---|---|---|
 | `sample` | Ready | Bundled demo listings and comps (`src/flip_agent/data/`) |
 | `csv` | Ready | `--source csv --listings mine.csv --comps sold.csv` |
-| `ebay` | Stub | Needs your own eBay developer keys; see `src/flip_agent/sources/ebay.py` |
+| `ebay` | Live, needs keys | Cheapest Buy It Now listings (exact price, shipping, photo, direct link), and resale prices for everything |
+| `aliexpress` | Live, needs keys | Wholesale products from the Affiliate API (price, photo, direct link, order count) |
+| Temu / any link | Dashboard | Temu has no public API and forbids scraping, so paste links and prices in the dashboard |
+| Wholesale CSV | Dashboard | Upload a supplier price list (title, unit price, optional quantity/MOQ, link, image, shipping) |
+
+### Getting keys
+
+**eBay** (required for resale prices). Create a free account at [developer.ebay.com](https://developer.ebay.com), open *Application Keys*, and create a **Production** keyset. Set `EBAY_CLIENT_ID` (App ID) and `EBAY_CLIENT_SECRET` (Cert ID). The free tier allows 5,000 calls a day; each item priced uses one search. Sold prices come from the Marketplace Insights API, which eBay grants only on request. Without it, resale estimates use asking prices as described above, and the dashboard says so.
+
+**AliExpress.** Join [AliExpress Portals](https://portals.aliexpress.com) (the affiliate program), then create an app for the Affiliate API on the [Open Platform](https://openservice.aliexpress.com). Approval can take a few days. Set `ALIEXPRESS_APP_KEY`, `ALIEXPRESS_APP_SECRET` and `ALIEXPRESS_TRACKING_ID` (Portals → Account → Tracking ID; without it the API returns nothing). Optional: `ALIEXPRESS_SHIPPING`, the per-unit shipping to assume (default 0, since the API doesn't return shipping).
+
+Locally, put them in a `.env` file in the repo root (git-ignored). On Vercel, add them under Project → Settings → Environment Variables and redeploy.
+
+**Not yet verified against the live APIs.** The eBay and AliExpress clients are built from their published docs and tested against recorded-style responses, but no real call has been made yet. AliExpress signing tries HMAC-SHA256 first and falls back to MD5 if the gateway rejects it. After adding keys, run `flip-agent scan --source ebay -q "phone case" --max-price 10` and the same with `aliexpress` to confirm.
 
 **CSV columns.** Listings: `id,title,price` are required; `category,source,condition,shipping_in,url,location,match_key,image_url` are optional. Comps: `title,sold_price` are required; `condition,platform,days_ago,match_key` are optional.
 
@@ -77,22 +90,24 @@ Copy `config.example.toml` to `flip-agent.toml` (git-ignored) to set profit targ
 
 ## Dashboard
 
-`dashboard/` is a React (Vite + Tailwind) dashboard for the scan results. It shows the suggested buys with capital needed and projected profit. Each item links to the listing (or a search for it on the marketplace it came from), to recent sold comps, and to the sell page, and its details show the profit math and every matched comp. You can switch the selling platform (eBay, Mercari, Poshmark, FB Marketplace) to compare fees.
+`dashboard/` is a React (Vite + Tailwind) dashboard, and `api/` holds the Python functions behind it (`src/flip_agent/web.py`). It is deployed on Vercel behind a password.
+
+- **Find items.** Search eBay and AliExpress live with a maximum price per unit, paste Temu (or any) links with the price you see, or upload a wholesale CSV. Every item is priced against eBay resale data for the same thing. Your targets (ship-out cost per sale, minimum profit per unit, minimum ROI) default to $4.50, $5 and 50% for small, cheap items, and are saved in your browser.
+- **Direct links.** The Buy button opens the exact listing at the price shown. Compare links search Temu, AliExpress, eBay and other marketplaces for the same item. Each comparable eBay listing in an item's details links to that listing.
+- **Budget.** Set a starting budget, a total spend cap, a per-unit cap and an optional item limit. The **In budget** view shows only the buys that fit, filled in score order (whole lots for bulk items), and it updates as you change the budget, category or filter. It also shows cash left, projected profit and your budget after everything sells.
+- **Where to sell.** Profit from selling on eBay, Mercari, Poshmark and FB Marketplace, with the best marked. FB Marketplace is local pickup with no fees or shipping, so it usually wins on paper.
+- **Bookmarks.** `?q=phone+case` runs that search on load, and `#<listing id>` opens an item's details.
+
+Run it locally:
 
 ```bash
-python dashboard/scripts/export_data.py   # refresh dashboard/public/data/scan.json
-cd dashboard
-npm install
-npm run dev                               # http://localhost:5173
+python dashboard/scripts/dev_api.py      # API on :8787, reads keys from .env
+cd dashboard && npm install && npm run dev   # http://localhost:5173 (proxies /api)
 ```
 
-**Budget.** Set a starting budget, a total spend cap for this round, a per-item cap, and an optional item limit. The dashboard fills that budget with suggested buys in score order, tags each one "In budget" or why it was skipped, and shows the cash left over, projected profit, and your budget after everything sells. The settings are saved in your browser.
+**Deploying.** The Vercel project's root is the repo root: `vercel.json` builds `dashboard/` and serves `api/*.py` as Python functions, and `middleware.ts` asks for the `FLIP_PASSWORD` environment variable's password before anything loads (the site returns 503 if it isn't set). Deploy with `vercel deploy --prod` from the repo root.
 
-**Where to buy and sell.** Every item lists places to buy it: the listing itself, then searches on eBay (Buy It Now, cheapest first), FB Marketplace, OfferUp, Craigslist, Mercari and ShopGoodwill. It also lists the profit from selling on each platform, with the best one marked. "Best per item" evaluates each item on its most profitable platform. FB Marketplace is local pickup with no fees or shipping, so it usually wins on paper.
-
-**Photos.** A listing's `image_url` is used when it has one. Otherwise the export script looks for a freely licensed photo by title on Openverse and Wikimedia Commons (commercial-use licenses only), and the dashboard marks it Stock and credits it. A photo is only used when its name matches the item's key words and model numbers, so some items show a category icon instead. Results are cached in `dashboard/scripts/image_cache.json`; pass `--refresh-images` to search again or `--no-images` to skip it.
-
-The export script takes the same `--source csv --listings ... --comps ...` and `--config` options as `scan`. Use **Open scan file** in the dashboard to view any export without rebuilding. To deploy on Vercel, set the project's root directory to `dashboard`.
+**Demo data.** Until you search, the dashboard shows `dashboard/public/data/scan.json`, made from the bundled sample data by `python dashboard/scripts/export_data.py` (also `--source csv`). Demo items have no real listings, so the export looks up freely licensed stock photos (Openverse and Wikimedia Commons, credited in the item details; cached in `dashboard/scripts/image_cache.json`).
 
 ## Project layout
 
@@ -104,14 +119,19 @@ src/flip_agent/
   inventory.py    SQLite inventory and reporting
   config.py       TOML settings
   cli.py          command-line interface
-  sources/        sample, csv, ebay (stub)
+  live.py         live scans: find listings, price each on eBay
+  report.py       evaluate on every platform, build the dashboard JSON
+  web.py          the dashboard's JSON API
+  sources/        sample, csv, ebay, aliexpress
   data/           sample listings and comps
+api/              Vercel Python functions (thin wrappers around web.py)
+dashboard/        React dashboard and scripts
+middleware.ts     password gate on Vercel
 tests/            pytest suite
 ```
 
 ## Roadmap
 
-- Live eBay listings and sold comps
 - Facebook Marketplace / OfferUp listing import
 - Saved searches with alerts for new BUYs
 - Sell-through rate (sold ÷ listed) as a demand signal in the score

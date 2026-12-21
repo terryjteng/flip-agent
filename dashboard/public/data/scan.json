@@ -1,13 +1,15 @@
 {
-  "generated_at": "2026-12-21T18:50:55+00:00",
+  "generated_at": "2026-12-21T19:03:54+00:00",
   "version": "0.1.0",
   "source": "sample",
+  "query": "",
   "default_platform": "ebay",
   "targets": {
     "min_profit": 20.0,
     "min_roi": 0.3,
     "watch_roi": 0.15
   },
+  "notes": [],
   "results": {
     "ebay": [
       {
@@ -22,14 +24,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "LEGO-75192",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 726.2,
           "low": 699.74,
           "high": 781.57,
           "comp_count": 7,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 96.62,
@@ -51,7 +56,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 64,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -59,7 +66,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 26,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -67,7 +76,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 46,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -75,7 +86,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 66,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -83,7 +96,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -91,7 +106,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 70,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -99,7 +116,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 32,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -116,14 +135,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "PATA-NANO",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 89.3,
           "low": 86.5,
           "high": 90.49,
           "comp_count": 5,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 12.23,
@@ -145,7 +167,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 4,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -153,7 +177,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 21,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -161,7 +187,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 2,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -169,7 +197,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -177,7 +207,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 22,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -201,14 +233,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "VITAMIX-5200",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 169.84,
           "low": 164.66,
           "high": 175.48,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 22.9,
@@ -230,7 +265,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 3,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -238,7 +275,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 44,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -246,7 +285,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 74,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -254,7 +295,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 39,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -262,7 +305,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 47,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -270,7 +315,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 64,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -278,7 +325,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 80,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -286,7 +335,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -294,7 +345,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 44,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -318,14 +371,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "ARCTERYX-BETA",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 330.26,
           "low": 319.48,
           "high": 341.04,
           "comp_count": 9,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 44.16,
@@ -347,7 +403,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 47,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -355,7 +413,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 7,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -363,7 +423,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 58,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -371,7 +433,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 28,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -379,7 +443,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -387,7 +453,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 3,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -395,7 +463,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 56,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -403,7 +473,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -411,7 +483,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 73,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -428,14 +502,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "NSW-OLED",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 229.56,
           "low": 219.06,
           "high": 240.37,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 30.82,
@@ -457,7 +534,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -465,7 +544,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 6,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -473,7 +554,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 32,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -481,7 +564,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -489,7 +574,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 4,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -497,7 +584,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 59,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -505,7 +594,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 10,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -529,14 +620,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "SONY-WH1000XM4",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 144.7,
           "low": 135.46,
           "high": 152.28,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 19.57,
@@ -558,7 +652,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -566,7 +662,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 8,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -574,7 +672,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 12,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -582,7 +682,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 67,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -590,7 +692,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -598,7 +702,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 78,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -606,7 +712,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 5,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -614,7 +722,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 25,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -631,14 +741,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "DYSON-V8",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 148.81,
           "low": 148.23,
           "high": 150.19,
           "comp_count": 5,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 20.12,
@@ -660,7 +773,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 29,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -668,7 +783,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 55,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -676,7 +793,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 39,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -684,7 +803,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 54,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -692,7 +813,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 51,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -716,14 +839,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "GARMIN-245",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 117.98,
           "low": 115.26,
           "high": 126.85,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 16.03,
@@ -745,7 +871,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 42,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -753,7 +881,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 67,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -761,7 +891,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 1,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -769,7 +901,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 38,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -777,7 +911,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 42,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -785,7 +921,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 52,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -802,14 +940,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "AIRPODS-PRO2",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 139.99,
           "low": 130.77,
           "high": 146.89,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 18.95,
@@ -831,7 +972,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 25,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -839,7 +982,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 52,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -847,7 +992,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 30,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -855,7 +1002,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 35,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -863,7 +1012,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -871,7 +1022,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -879,7 +1032,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 34,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -887,7 +1042,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 9,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -911,14 +1068,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "KA-ARTISAN",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 210.43,
           "low": 192.06,
           "high": 228.9,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 28.28,
@@ -940,7 +1100,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -948,7 +1110,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -956,7 +1120,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 37,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -964,7 +1130,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 55,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -972,7 +1140,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -980,7 +1150,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 41,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -1004,14 +1176,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "CANON-50MM",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 100.6,
           "low": 93.63,
           "high": 103.3,
           "comp_count": 9,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 13.73,
@@ -1033,7 +1208,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 30,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -1041,7 +1218,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 73,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -1049,7 +1228,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 54,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -1057,7 +1238,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 9,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -1065,7 +1248,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 13,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -1073,7 +1258,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 14,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -1081,7 +1268,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 68,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -1089,7 +1278,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -1097,7 +1288,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 20,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -1121,14 +1314,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "POKE-ETB",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 56.78,
           "low": 53.05,
           "high": 58.67,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 7.92,
@@ -1150,7 +1346,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 11,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -1158,7 +1356,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 29,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -1166,7 +1366,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -1174,7 +1376,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -1182,7 +1386,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -1190,7 +1396,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 17,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -1198,7 +1406,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 66,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -1206,7 +1416,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -1223,14 +1435,17 @@
           "url": "",
           "location": "Pasadena, CA",
           "match_key": "",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 0.0,
           "low": 0.0,
           "high": 0.0,
           "comp_count": 0,
-          "confidence": "none"
+          "confidence": "none",
+          "basis": "sold"
         },
         "platform": "ebay",
         "sale_fees": 0.0,
@@ -1268,14 +1483,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "LEGO-75192",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 726.2,
           "low": 699.74,
           "high": 781.57,
           "comp_count": 7,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 73.12,
@@ -1297,7 +1515,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 64,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -1305,7 +1525,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 26,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -1313,7 +1535,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 46,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -1321,7 +1545,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 66,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -1329,7 +1555,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -1337,7 +1565,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 70,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -1345,7 +1575,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 32,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -1362,14 +1594,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "PATA-NANO",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 89.3,
           "low": 86.5,
           "high": 90.49,
           "comp_count": 5,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 9.43,
@@ -1391,7 +1626,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 4,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -1399,7 +1636,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 21,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -1407,7 +1646,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 2,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -1415,7 +1656,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -1423,7 +1666,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 22,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -1447,14 +1692,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "VITAMIX-5200",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 169.84,
           "low": 164.66,
           "high": 175.48,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 17.48,
@@ -1476,7 +1724,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 3,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -1484,7 +1734,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 44,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -1492,7 +1744,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 74,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -1500,7 +1754,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 39,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -1508,7 +1764,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 47,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -1516,7 +1774,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 64,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -1524,7 +1784,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 80,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -1532,7 +1794,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -1540,7 +1804,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 44,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -1564,14 +1830,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "ARCTERYX-BETA",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 330.26,
           "low": 319.48,
           "high": 341.04,
           "comp_count": 9,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 33.53,
@@ -1593,7 +1862,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 47,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -1601,7 +1872,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 7,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -1609,7 +1882,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 58,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -1617,7 +1892,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 28,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -1625,7 +1902,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -1633,7 +1912,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 3,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -1641,7 +1922,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 56,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -1649,7 +1932,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -1657,7 +1942,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 73,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -1674,14 +1961,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "NSW-OLED",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 229.56,
           "low": 219.06,
           "high": 240.37,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 23.46,
@@ -1703,7 +1993,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -1711,7 +2003,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 6,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -1719,7 +2013,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 32,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -1727,7 +2023,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -1735,7 +2033,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 4,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -1743,7 +2043,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 59,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -1751,7 +2053,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 10,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -1775,14 +2079,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "SONY-WH1000XM4",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 144.7,
           "low": 135.46,
           "high": 152.28,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 14.97,
@@ -1804,7 +2111,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -1812,7 +2121,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 8,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -1820,7 +2131,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 12,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -1828,7 +2141,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 67,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -1836,7 +2151,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -1844,7 +2161,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 78,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -1852,7 +2171,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 5,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -1860,7 +2181,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 25,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -1877,14 +2200,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "DYSON-V8",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 148.81,
           "low": 148.23,
           "high": 150.19,
           "comp_count": 5,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 15.38,
@@ -1906,7 +2232,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 29,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -1914,7 +2242,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 55,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -1922,7 +2252,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 39,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -1930,7 +2262,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 54,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -1938,7 +2272,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 51,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -1962,14 +2298,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "GARMIN-245",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 117.98,
           "low": 115.26,
           "high": 126.85,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 12.3,
@@ -1991,7 +2330,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 42,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -1999,7 +2340,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 67,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -2007,7 +2350,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 1,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -2015,7 +2360,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 38,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -2023,7 +2370,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 42,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -2031,7 +2380,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 52,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -2048,14 +2399,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "AIRPODS-PRO2",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 139.99,
           "low": 130.77,
           "high": 146.89,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 14.5,
@@ -2077,7 +2431,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 25,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -2085,7 +2441,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 52,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -2093,7 +2451,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 30,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -2101,7 +2461,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 35,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -2109,7 +2471,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -2117,7 +2481,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -2125,7 +2491,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 34,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -2133,7 +2501,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 9,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -2157,14 +2527,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "KA-ARTISAN",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 210.43,
           "low": 192.06,
           "high": 228.9,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 21.54,
@@ -2186,7 +2559,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -2194,7 +2569,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -2202,7 +2579,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 37,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -2210,7 +2589,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 55,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -2218,7 +2599,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -2226,7 +2609,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 41,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -2250,14 +2635,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "CANON-50MM",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 100.6,
           "low": 93.63,
           "high": 103.3,
           "comp_count": 9,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 10.56,
@@ -2279,7 +2667,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 30,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -2287,7 +2677,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 73,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -2295,7 +2687,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 54,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -2303,7 +2697,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 9,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -2311,7 +2707,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 13,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -2319,7 +2717,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 14,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -2327,7 +2727,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 68,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -2335,7 +2737,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -2343,7 +2747,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 20,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -2367,14 +2773,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "POKE-ETB",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 56.78,
           "low": 53.05,
           "high": 58.67,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 6.18,
@@ -2396,7 +2805,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 11,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -2404,7 +2815,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 29,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -2412,7 +2825,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -2420,7 +2835,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -2428,7 +2845,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -2436,7 +2855,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 17,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -2444,7 +2865,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 66,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -2452,7 +2875,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -2469,14 +2894,17 @@
           "url": "",
           "location": "Pasadena, CA",
           "match_key": "",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 0.0,
           "low": 0.0,
           "high": 0.0,
           "comp_count": 0,
-          "confidence": "none"
+          "confidence": "none",
+          "basis": "sold"
         },
         "platform": "mercari",
         "sale_fees": 0.0,
@@ -2514,14 +2942,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "LEGO-75192",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 726.2,
           "low": 699.74,
           "high": 781.57,
           "comp_count": 7,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 145.24,
@@ -2543,7 +2974,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 64,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -2551,7 +2984,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 26,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -2559,7 +2994,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 46,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -2567,7 +3004,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 66,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -2575,7 +3014,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -2583,7 +3024,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 70,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -2591,7 +3034,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 32,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -2608,14 +3053,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "PATA-NANO",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 89.3,
           "low": 86.5,
           "high": 90.49,
           "comp_count": 5,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 17.86,
@@ -2637,7 +3085,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 4,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -2645,7 +3095,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 21,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -2653,7 +3105,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 2,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -2661,7 +3115,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -2669,7 +3125,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 22,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -2693,14 +3151,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "VITAMIX-5200",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 169.84,
           "low": 164.66,
           "high": 175.48,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 33.97,
@@ -2722,7 +3183,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 3,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -2730,7 +3193,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 44,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -2738,7 +3203,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 74,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -2746,7 +3213,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 39,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -2754,7 +3223,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 47,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -2762,7 +3233,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 64,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -2770,7 +3243,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 80,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -2778,7 +3253,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -2786,7 +3263,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 44,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -2810,14 +3289,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "ARCTERYX-BETA",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 330.26,
           "low": 319.48,
           "high": 341.04,
           "comp_count": 9,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 66.05,
@@ -2839,7 +3321,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 47,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -2847,7 +3331,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 7,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -2855,7 +3341,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 58,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -2863,7 +3351,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 28,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -2871,7 +3361,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -2879,7 +3371,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 3,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -2887,7 +3381,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 56,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -2895,7 +3391,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -2903,7 +3401,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 73,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -2920,14 +3420,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "NSW-OLED",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 229.56,
           "low": 219.06,
           "high": 240.37,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 45.91,
@@ -2949,7 +3452,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -2957,7 +3462,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 6,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -2965,7 +3472,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 32,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -2973,7 +3482,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -2981,7 +3492,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 4,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -2989,7 +3502,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 59,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -2997,7 +3512,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 10,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -3021,14 +3538,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "SONY-WH1000XM4",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 144.7,
           "low": 135.46,
           "high": 152.28,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 28.94,
@@ -3050,7 +3570,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -3058,7 +3580,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 8,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -3066,7 +3590,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 12,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -3074,7 +3600,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 67,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -3082,7 +3610,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -3090,7 +3620,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 78,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -3098,7 +3630,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 5,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -3106,7 +3640,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 25,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -3123,14 +3659,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "DYSON-V8",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 148.81,
           "low": 148.23,
           "high": 150.19,
           "comp_count": 5,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 29.76,
@@ -3152,7 +3691,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 29,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -3160,7 +3701,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 55,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -3168,7 +3711,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 39,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -3176,7 +3721,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 54,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -3184,7 +3731,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 51,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -3208,14 +3757,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "GARMIN-245",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 117.98,
           "low": 115.26,
           "high": 126.85,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 23.6,
@@ -3237,7 +3789,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 42,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -3245,7 +3799,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 67,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -3253,7 +3809,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 1,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -3261,7 +3819,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 38,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -3269,7 +3829,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 42,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -3277,7 +3839,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 52,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -3294,14 +3858,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "AIRPODS-PRO2",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 139.99,
           "low": 130.77,
           "high": 146.89,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 28.0,
@@ -3323,7 +3890,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 25,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -3331,7 +3900,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 52,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -3339,7 +3910,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 30,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -3347,7 +3920,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 35,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -3355,7 +3930,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -3363,7 +3940,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -3371,7 +3950,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 34,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -3379,7 +3960,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 9,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -3403,14 +3986,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "KA-ARTISAN",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 210.43,
           "low": 192.06,
           "high": 228.9,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 42.09,
@@ -3432,7 +4018,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -3440,7 +4028,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -3448,7 +4038,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 37,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -3456,7 +4048,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 55,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -3464,7 +4058,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -3472,7 +4068,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 41,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -3496,14 +4094,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "CANON-50MM",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 100.6,
           "low": 93.63,
           "high": 103.3,
           "comp_count": 9,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 20.12,
@@ -3525,7 +4126,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 30,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -3533,7 +4136,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 73,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -3541,7 +4146,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 54,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -3549,7 +4156,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 9,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -3557,7 +4166,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 13,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -3565,7 +4176,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 14,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -3573,7 +4186,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 68,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -3581,7 +4196,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -3589,7 +4206,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 20,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -3613,14 +4232,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "POKE-ETB",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 56.78,
           "low": 53.05,
           "high": 58.67,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 11.36,
@@ -3642,7 +4264,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 11,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -3650,7 +4274,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 29,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -3658,7 +4284,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -3666,7 +4294,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -3674,7 +4304,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -3682,7 +4314,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 17,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -3690,7 +4324,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 66,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -3698,7 +4334,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -3715,14 +4353,17 @@
           "url": "",
           "location": "Pasadena, CA",
           "match_key": "",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 0.0,
           "low": 0.0,
           "high": 0.0,
           "comp_count": 0,
-          "confidence": "none"
+          "confidence": "none",
+          "basis": "sold"
         },
         "platform": "poshmark",
         "sale_fees": 0.0,
@@ -3760,14 +4401,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "LEGO-75192",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 726.2,
           "low": 699.74,
           "high": 781.57,
           "comp_count": 7,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -3789,7 +4433,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 64,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -3797,7 +4443,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 26,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -3805,7 +4453,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 46,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -3813,7 +4463,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 66,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -3821,7 +4473,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -3829,7 +4483,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 70,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "LEGO Star Wars Millennium Falcon 75192 sealed",
@@ -3837,7 +4493,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 32,
-            "match_key": "LEGO-75192"
+            "match_key": "LEGO-75192",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -3854,14 +4512,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "PATA-NANO",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 89.3,
           "low": 86.5,
           "high": 90.49,
           "comp_count": 5,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -3883,7 +4544,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 4,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -3891,7 +4554,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 21,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -3899,7 +4564,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 2,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -3907,7 +4574,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Patagonia Nano Puff Jacket Mens M",
@@ -3915,7 +4584,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 22,
-            "match_key": "PATA-NANO"
+            "match_key": "PATA-NANO",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -3939,14 +4610,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "VITAMIX-5200",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 169.84,
           "low": 164.66,
           "high": 175.48,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -3968,7 +4642,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 3,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -3976,7 +4652,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 44,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -3984,7 +4662,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 74,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -3992,7 +4672,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 39,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -4000,7 +4682,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 47,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -4008,7 +4692,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 64,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -4016,7 +4702,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 80,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -4024,7 +4712,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Vitamix 5200 Blender",
@@ -4032,7 +4722,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 44,
-            "match_key": "VITAMIX-5200"
+            "match_key": "VITAMIX-5200",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -4056,14 +4748,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "NSW-OLED",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 229.56,
           "low": 219.06,
           "high": 240.37,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4085,7 +4780,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -4093,7 +4790,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 6,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -4101,7 +4800,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 32,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -4109,7 +4810,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -4117,7 +4820,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 4,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -4125,7 +4830,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 59,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Nintendo Switch OLED Console White",
@@ -4133,7 +4840,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 10,
-            "match_key": "NSW-OLED"
+            "match_key": "NSW-OLED",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -4157,14 +4866,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "ARCTERYX-BETA",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 330.26,
           "low": 319.48,
           "high": 341.04,
           "comp_count": 9,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4186,7 +4898,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 47,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -4194,7 +4908,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 7,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -4202,7 +4918,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 58,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -4210,7 +4928,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 28,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -4218,7 +4938,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -4226,7 +4948,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 3,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -4234,7 +4958,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 56,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -4242,7 +4968,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Arcteryx Beta AR Shell Jacket",
@@ -4250,7 +4978,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 73,
-            "match_key": "ARCTERYX-BETA"
+            "match_key": "ARCTERYX-BETA",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -4267,14 +4997,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "SONY-WH1000XM4",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 144.7,
           "low": 135.46,
           "high": 152.28,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4296,7 +5029,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -4304,7 +5039,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 8,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -4312,7 +5049,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 12,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -4320,7 +5059,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 67,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -4328,7 +5069,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -4336,7 +5079,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 78,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -4344,7 +5089,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 5,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Sony WH-1000XM4 Wireless Headphones",
@@ -4352,7 +5099,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 25,
-            "match_key": "SONY-WH1000XM4"
+            "match_key": "SONY-WH1000XM4",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -4369,14 +5118,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "DYSON-V8",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 148.81,
           "low": 148.23,
           "high": 150.19,
           "comp_count": 5,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4398,7 +5150,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 29,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -4406,7 +5160,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 55,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -4414,7 +5170,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 39,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -4422,7 +5180,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 54,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Dyson V8 Cordless Vacuum",
@@ -4430,7 +5190,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 51,
-            "match_key": "DYSON-V8"
+            "match_key": "DYSON-V8",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -4454,14 +5216,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "GARMIN-245",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 117.98,
           "low": 115.26,
           "high": 126.85,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4483,7 +5248,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 42,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -4491,7 +5258,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 67,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -4499,7 +5268,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 1,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -4507,7 +5278,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 38,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -4515,7 +5288,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 42,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Garmin Forerunner 245 GPS Watch",
@@ -4523,7 +5298,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 52,
-            "match_key": "GARMIN-245"
+            "match_key": "GARMIN-245",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -4540,14 +5317,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "AIRPODS-PRO2",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 139.99,
           "low": 130.77,
           "high": 146.89,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4569,7 +5349,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 25,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -4577,7 +5359,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 52,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -4585,7 +5369,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 30,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -4593,7 +5379,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 35,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -4601,7 +5389,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -4609,7 +5399,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -4617,7 +5409,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 34,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Apple AirPods Pro 2nd Generation",
@@ -4625,7 +5419,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 9,
-            "match_key": "AIRPODS-PRO2"
+            "match_key": "AIRPODS-PRO2",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -4649,14 +5445,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "KA-ARTISAN",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 210.43,
           "low": 192.06,
           "high": 228.9,
           "comp_count": 6,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4678,7 +5477,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -4686,7 +5487,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -4694,7 +5497,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 37,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -4702,7 +5507,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 55,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -4710,7 +5517,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 77,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "KitchenAid Artisan Stand Mixer 5qt",
@@ -4718,7 +5527,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 41,
-            "match_key": "KA-ARTISAN"
+            "match_key": "KA-ARTISAN",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -4742,14 +5553,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "CANON-50MM",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 100.6,
           "low": 93.63,
           "high": 103.3,
           "comp_count": 9,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4771,7 +5585,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 30,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -4779,7 +5595,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 73,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -4787,7 +5605,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 54,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -4795,7 +5615,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 9,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -4803,7 +5625,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 13,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -4811,7 +5635,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 14,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -4819,7 +5645,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 68,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -4827,7 +5655,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 65,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Canon EF 50mm f/1.8 STM Lens",
@@ -4835,7 +5665,9 @@
             "condition": "used",
             "platform": "ebay",
             "days_ago": 20,
-            "match_key": "CANON-50MM"
+            "match_key": "CANON-50MM",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": {
@@ -4859,14 +5691,17 @@
           "url": "",
           "location": "Los Angeles, CA",
           "match_key": "POKE-ETB",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 56.78,
           "low": 53.05,
           "high": 58.67,
           "comp_count": 8,
-          "confidence": "high"
+          "confidence": "high",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,
@@ -4888,7 +5723,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 11,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -4896,7 +5733,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 29,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -4904,7 +5743,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -4912,7 +5753,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 49,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -4920,7 +5763,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 75,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -4928,7 +5773,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 17,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -4936,7 +5783,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 66,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           },
           {
             "title": "Pokemon Scarlet Violet Elite Trainer Box sealed",
@@ -4944,7 +5793,9 @@
             "condition": "new",
             "platform": "ebay",
             "days_ago": 61,
-            "match_key": "POKE-ETB"
+            "match_key": "POKE-ETB",
+            "kind": "sold",
+            "url": ""
           }
         ],
         "image": null
@@ -4961,14 +5812,17 @@
           "url": "",
           "location": "Pasadena, CA",
           "match_key": "",
-          "image_url": ""
+          "image_url": "",
+          "quantity": 1,
+          "seller": ""
         },
         "estimate": {
           "value": 0.0,
           "low": 0.0,
           "high": 0.0,
           "comp_count": 0,
-          "confidence": "none"
+          "confidence": "none",
+          "basis": "sold"
         },
         "platform": "facebook",
         "sale_fees": 0.0,

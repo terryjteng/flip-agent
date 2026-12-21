@@ -11,7 +11,9 @@ from .agent import evaluate, max_buy_price, scan
 from .config import load_settings
 from .fees import get_fee_schedule
 from .inventory import STATUSES, Inventory
+from .live import BUY_SOURCES, find_listings, live_settings, price_listings
 from .models import Listing
+from .pricing import search_terms
 from .sources import SOURCES, get_source
 
 
@@ -38,11 +40,33 @@ def _print_table(headers: list[str], rows: list[list[str]]) -> None:
 
 # ---- commands -------------------------------------------------------------
 
+def _live_scan(args, settings):
+    BUY_SOURCES[args.source]()._require_keys()
+    if not args.query:
+        raise ValueError(f"--source {args.source} needs a search, e.g. -q 'phone case'")
+    listings, notes = find_listings(args.query, [args.source], max_price=args.max_price)
+    if not listings:
+        raise RuntimeError("; ".join(notes) or "No listings found.")
+    pairs, more = price_listings(listings)
+    for note in notes + more:
+        print(f"note: {note}", file=sys.stderr)
+    s = live_settings(settings)
+    results = [evaluate(l, comps, s, args.platform) for l, comps in pairs]
+    order = {"BUY": 0, "WATCH": 1, "PASS": 2}
+    results.sort(key=lambda e: (order[e.decision], -e.score))
+    if args.category:
+        results = [r for r in results if r.listing.category == args.category]
+    return results
+
+
 def cmd_scan(args, settings) -> int:
-    src = _source_from_args(args)
-    listings = src.listings(query=args.query, category=args.category)
-    comps = src.comps(query=args.query)
-    results = scan(listings, comps, settings, args.platform)
+    if args.source in BUY_SOURCES:
+        results = _live_scan(args, settings)
+    else:
+        src = _source_from_args(args)
+        listings = src.listings(query=args.query, category=args.category)
+        comps = src.comps(query=args.query)
+        results = scan(listings, comps, settings, args.platform)
     if args.only:
         results = [r for r in results if r.decision == args.only.upper()]
     if args.limit:
@@ -77,7 +101,11 @@ def cmd_evaluate(args, settings) -> int:
         source="manual", condition=args.condition, shipping_in=args.shipping_in,
         match_key=args.match_key or "",
     )
-    comps = src.comps(query=args.title)
+    if args.source == "ebay":
+        comps = src.comps(query=search_terms(args.title))
+        settings = live_settings(settings)
+    else:
+        comps = src.comps(query=args.title)
     ev = evaluate(listing, comps, settings, args.platform)
     ceiling = max_buy_price(listing, comps, settings, args.platform)
 
@@ -170,7 +198,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("scan", help="evaluate every listing from a source and rank them")
     _add_source_args(s)
-    s.add_argument("-q", "--query", help="only listings whose title contains this text")
+    s.add_argument("-q", "--query", help="search text (live sources) or title filter (sample/csv)")
+    s.add_argument("--max-price", type=float, help="most to pay per item (live sources)")
     s.add_argument("-c", "--category", help="only this category")
     s.add_argument("--only", choices=["buy", "watch", "pass"], help="show one decision type")
     s.add_argument("-n", "--limit", type=int, help="max rows")

@@ -18,6 +18,22 @@ def tokenize(text: str) -> set[str]:
     return {t for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS and len(t) > 1}
 
 
+# Words that describe the copy for sale, or are listing filler, rather than the product.
+_LISTING_NOISE = {
+    "sealed", "nib", "nwt", "nwob", "mens", "womens", "men", "women", "size", "free", "shipping",
+    "fast", "hot", "sale", "2024", "2025", "2026", "authentic", "genuine", "original", "brand",
+    "pcs", "pc", "set", "pack", "lot", "bundle", "wholesale",
+}
+
+
+def search_terms(title: str, max_words: int = 7) -> str:
+    """A short search query for a listing title: its first few product words,
+    keeping model numbers and dropping filler ("Free Shipping", "NWT", sizes)."""
+    words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'.+-]*", title)
+    keep = [w for w in words if w.lower() not in _LISTING_NOISE and w.lower() not in _STOPWORDS and len(w) > 1]
+    return " ".join((keep or words)[:max_words])
+
+
 def similarity(a: str, b: str) -> float:
     """Jaccard similarity of title tokens, 0..1."""
     ta, tb = tokenize(a), tokenize(b)
@@ -60,18 +76,29 @@ def _trim_outliers(prices: list[float]) -> list[float]:
     return kept or prices
 
 
+_DOWNGRADE = {"high": "medium", "medium": "low", "low": "low"}
+
+
 def estimate_price(comps: list[Comp]) -> PriceEstimate:
-    """Median of trimmed sold prices, with a 25th-75th percentile range."""
+    """Median of trimmed sold prices, with a 25th-75th percentile range.
+
+    Sold comps win when there are any. With only asking prices (current
+    listings), the estimate is the 25th percentile instead of the median,
+    since asking prices run above what things sell for and a quick sale means
+    undercutting, and confidence drops a level.
+    """
     if not comps:
         return PriceEstimate(0.0, 0.0, 0.0, 0, "none")
 
-    prices = sorted(_trim_outliers([c.sold_price for c in comps]))
-    value = statistics.median(prices)
+    sold = [c for c in comps if c.kind == "sold"]
+    basis = "sold" if sold else "asking"
+    prices = sorted(_trim_outliers([c.sold_price for c in (sold or comps)]))
     if len(prices) >= 2:
         q = statistics.quantiles(prices, n=4, method="inclusive")
         low, high = q[0], q[2]
     else:
-        low = high = value
+        low = high = prices[0]
+    value = statistics.median(prices) if basis == "sold" else low
 
     n = len(prices)
     spread = (high - low) / value if value else 1.0
@@ -81,5 +108,7 @@ def estimate_price(comps: list[Comp]) -> PriceEstimate:
         confidence = "medium"
     else:
         confidence = "low"
+    if basis == "asking":
+        confidence = _DOWNGRADE[confidence]
 
-    return PriceEstimate(round(value, 2), round(low, 2), round(high, 2), n, confidence)
+    return PriceEstimate(round(value, 2), round(low, 2), round(high, 2), n, confidence, basis)

@@ -21,6 +21,8 @@ class Listing:
     location: str = ""
     match_key: str = ""  # optional exact key (e.g. a model number) for comp matching
     image_url: str = ""
+    quantity: int = 1  # units in the lot or minimum order; price is per unit
+    seller: str = ""
 
     @property
     def total_cost(self) -> float:
@@ -40,6 +42,8 @@ class Listing:
             location=d.get("location", ""),
             match_key=d.get("match_key", ""),
             image_url=d.get("image_url", ""),
+            quantity=max(1, int(float(d.get("quantity") or 1))),
+            seller=d.get("seller", ""),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -56,6 +60,8 @@ class Comp:
     platform: str = "ebay"
     days_ago: int = 0
     match_key: str = ""
+    kind: str = "sold"  # "sold", or "asking" for a current listing's price
+    url: str = ""
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Comp":
@@ -66,6 +72,8 @@ class Comp:
             platform=d.get("platform", "ebay"),
             days_ago=int(d.get("days_ago", 0)),
             match_key=d.get("match_key", ""),
+            kind=d.get("kind", "sold"),
+            url=d.get("url", ""),
         )
 
 
@@ -76,6 +84,7 @@ class PriceEstimate:
     high: float
     comp_count: int
     confidence: str  # "high" | "medium" | "low" | "none"
+    basis: str = "sold"  # "sold" prices, or "asking" prices of current listings
 
 
 @dataclass
