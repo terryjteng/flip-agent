@@ -19,7 +19,8 @@ const PLATFORMS = [
 const platformLabel = (id) => PLATFORMS.find((p) => p.id === id)?.label || sourceLabel(id);
 
 const DECISIONS = [
-  { id: "BUY", label: "Suggested buys" },
+  { id: "BUDGET", label: "In budget" },
+  { id: "BUY", label: "All buys" },
   { id: "WATCH", label: "Watch" },
   { id: "PASS", label: "Pass" },
   { id: "ALL", label: "All" },
@@ -482,7 +483,7 @@ export default function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [platform, setPlatform] = useState("ebay");
-  const [decision, setDecision] = useState("BUY");
+  const [decision, setDecision] = useState("BUDGET");
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("score");
@@ -542,19 +543,29 @@ export default function App() {
   }, [data, platform, byListing]);
 
   const categories = useMemo(() => [...new Set(rows.map((r) => r.listing.category))].sort(), [rows]);
-  const buys = rows.filter((r) => r.decision === "BUY");
+
+  // Category and search narrow everything below, the budget plan included, so
+  // the plan fills with the items you're looking at.
+  const base = useMemo(() => {
+    const ql = query.trim().toLowerCase();
+    return rows
+      .filter((r) => category === "all" || r.listing.category === category)
+      .filter((r) => !ql || r.listing.title.toLowerCase().includes(ql));
+  }, [rows, category, query]);
+  const buys = useMemo(() => base.filter((r) => r.decision === "BUY"), [base]);
   const plan = useMemo(() => planBuys(buys, budget), [buys, budget]);
 
   const filtered = useMemo(() => {
-    const ql = query.trim().toLowerCase();
-    return rows
-      .filter((r) => decision === "ALL" || r.decision === decision)
-      .filter((r) => category === "all" || r.listing.category === category)
-      .filter((r) => !ql || r.listing.title.toLowerCase().includes(ql))
-      .sort(SORTS[sort]);
-  }, [rows, decision, category, query, sort]);
+    if (decision === "BUDGET") {
+      const inPlan = plan.planned;
+      return sort === "score" ? [...inPlan].sort((a, b) => plan.status[a.listing.id].rank - plan.status[b.listing.id].rank) : [...inPlan].sort(SORTS[sort]);
+    }
+    return base.filter((r) => decision === "ALL" || r.decision === decision).sort(SORTS[sort]);
+  }, [base, plan, decision, sort]);
 
-  const counts = Object.fromEntries(DECISIONS.map((d) => [d.id, d.id === "ALL" ? rows.length : rows.filter((r) => r.decision === d.id).length]));
+  const counts = Object.fromEntries(
+    DECISIONS.map((d) => [d.id, d.id === "ALL" ? base.length : d.id === "BUDGET" ? plan.count : base.filter((r) => r.decision === d.id).length])
+  );
   const allBuyCost = buys.reduce((s, r) => s + totalCost(r.listing), 0);
   const allBuyProfit = buys.reduce((s, r) => s + r.profit, 0);
 
@@ -588,6 +599,14 @@ export default function App() {
 
         {!data && !error && <p className="text-k8-muted">Loading scan…</p>}
 
+        {data?.source === "sample" && (
+          <div className="mb-5 rounded-xl border border-k8-amber/50 bg-k8-amber/10 px-4 py-3 text-sm text-k8-amber">
+            <strong>Demo data, not real listings.</strong> These items and prices are made-up examples bundled with flip-agent, so
+            they won't match anything for sale. The buy links only search each marketplace for similar items. Connect a real
+            source to see live listings with direct links.
+          </div>
+        )}
+
         {data && (
           <>
             <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -603,7 +622,7 @@ export default function App() {
             </div>
 
             <section className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <Stat label="Suggested buys" value={buys.length} sub={`of ${rows.length} listings scanned`} accent="text-k8-green" />
+              <Stat label="Suggested buys" value={buys.length} sub={`of ${base.length} listings${base.length < rows.length ? " shown" : " scanned"}`} accent="text-k8-green" />
               <Stat label="Cost to buy all" value={money0(allBuyCost)} sub="price + inbound shipping" />
               <Stat label="Profit if all sell" value={money0(allBuyProfit)} sub="after fees and shipping" accent="text-k8-green" />
               <Stat
@@ -655,7 +674,11 @@ export default function App() {
 
             <div className="space-y-3">
               {filtered.length === 0 && (
-                <p className="rounded-2xl border border-k8-border bg-k8-card p-6 text-center text-sm text-k8-muted">Nothing matches these filters.</p>
+                <p className="rounded-2xl border border-k8-border bg-k8-card p-6 text-center text-sm text-k8-muted">
+                  {decision === "BUDGET" && buys.length
+                    ? "No suggested buys fit this budget. Raise the spend cap or per-item cap, or look at All buys."
+                    : "Nothing matches these filters."}
+                </p>
               )}
               {filtered.map((r) => (
                 <ItemRow

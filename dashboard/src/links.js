@@ -52,7 +52,7 @@ export function listingLink(listing) {
   if (listing.url) return { href: listing.url, label: `Open on ${sourceLabel(listing.source)}`, direct: true };
   const search = SOURCE_SEARCH[listing.source];
   if (search) {
-    return { href: search(listing.title, listing.location), label: `Find on ${sourceLabel(listing.source)}`, direct: false };
+    return { href: search(listing.title, listing.location), label: `Search ${sourceLabel(listing.source)}`, direct: false };
   }
   return { href: google(listing.title), label: "Search the web", direct: false };
 }
