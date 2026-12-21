@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flip-agent"
+version = "0.1.0"
+description = "Find underpriced items, estimate resale value and profit after fees, and track a flipping inventory."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Terry J. Teng", email = "terryjteng@gmail.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+flip-agent = "flip_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+flip_agent = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
