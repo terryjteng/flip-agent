@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip shop</title>
+<meta name="claude:search" content="A shopping-style dashboard for buying bulk items to resell. Product cards show the pack price, cost per unit, resale price, selling fees, postage, profit per unit, return and expected 30-day profit, with a product photo, recent order counts, a buy link to the supplier's page, a box to enter your resale price with a link to eBay sold listings, and a cart that totals spend against a budget and builds a shopping list. Like an online store crossed with a resale profit calculator for reseller and flipping work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#fff,#0c3242);--soft:light-dark(#eef8fb,#0a2b39);--line:light-dark(#c3dde6,#1c4b5e);--mute:light-dark(#3f5f6b,#9cc0cc);--pink:#ff2e7e;--top:light-dark(#06222e,#03161e);--topink:#dff1f7;
+--c-cost:light-dark(#06222e,#dff1f7);--c-fee:#5b8fa3;--c-ship:#9cc6d4;--c-pack:#c9d9de;--c-prof:#ff2e7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--top);color:var(--topink)}
+header .row{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0}
+header p{margin:6px 0 0;color:#9cc0cc;max-width:60ch}
+label.bud{display:grid;gap:4px;font-size:14px;color:#9cc0cc}
+.bud span.in{display:flex;align-items:center;background:#0c3242;border:1px solid #1c4b5e;border-radius:10px;padding:0 12px}
+.bud input{background:none;border:0;color:#fff;font:700 24px "Space Grotesk",sans-serif;width:6ch;padding:8px 4px;height:48px}
+.bud input:focus{outline:none}.bud span.in:focus-within{outline:2px solid var(--pink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:24px;background:#1c4b5e;border-radius:12px;overflow:hidden}
+.figs div{background:var(--top);padding:14px 16px}
+.figs b{display:block;font:700 clamp(22px,3.4vw,36px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.figs small{color:#9cc0cc;font-size:13px}
+.figs .hot b{color:var(--pink)}
+.meter{height:8px;background:#0c3242;border-radius:4px;margin-top:16px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--pink);transition:width .25s}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+button,select{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+select{font-size:16px}
+button.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.tools .gap{flex:1}
+.tools label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+.tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
+.layout{display:grid;gap:24px}
+@media(min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start}aside{position:sticky;top:16px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.card.in{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.pic{background:var(--soft);height:140px;display:grid;place-items:center;position:relative}
+.pic svg{width:100%;height:100%}
+.pic.photo{height:200px;background:#fff;display:block;overflow:hidden}.pic img{width:100%;height:100%;object-fit:contain;display:block}
+a.shop{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;padding:0 14px}
+a.shop:focus-visible{outline:2px solid var(--pink);outline-offset:2px}.nolink{font-size:13px;color:var(--mute);text-align:center;border:1px dashed var(--line);border-radius:10px;padding:10px}
+.tot .slist{display:block;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.slist h3{margin:0 0 8px;font-size:18px}.slist ol{margin:0 0 10px;padding-left:20px;font-size:15px;display:grid;gap:6px}.slist a{color:var(--ink);font-weight:600}.slist button{width:100%}
+.badge{position:absolute;top:10px;left:10px;background:var(--top);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+.rank{position:absolute;top:10px;right:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
+.body{padding:14px 16px 16px;display:grid;gap:10px;flex:1;align-content:start}
+.body h3{margin:0;font-size:19px;line-height:1.2}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price .num{font-size:28px;font-weight:700}
+.price span{color:var(--mute);font-size:14px}
+.sell{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.sell b{color:var(--ink);font-size:16px}
+.sell select{min-height:36px;padding:0 8px;font-size:15px}
+.sell .pin{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--card)}.sell .pin:focus-within{outline:2px solid var(--pink)}
+.sell input{width:5.5ch;border:0;background:none;color:var(--ink);font:600 16px Inter,sans-serif;min-height:36px;padding:0 2px}.sell input:focus{outline:none}
+.need .pin{border-color:var(--pink)}.ebay{font-size:14px;color:var(--ink);font-weight:600}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.stats b{color:var(--ink)}
+.body h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.bar i{display:block;height:100%}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:2px 10px;font-size:13px;color:var(--mute);margin:0;padding:0;list-style:none}
+.brk li{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.brk li::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c);flex:none}
+.brk b{color:var(--ink);font-weight:600}
+.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+.mets div{text-align:center}.mets div+div{border-left:1px solid var(--line)}
+.mets b{display:block;font:700 18px "Space Grotesk",sans-serif}
+.mets small{font-size:13px;color:var(--mute)}
+.neg{color:var(--pink)}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+.flags span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--mute)}
+.flags span.bad{border-color:var(--pink);color:var(--pink);font-weight:600}
+.buy{display:flex;align-items:center;gap:10px;margin-top:auto}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step button{border:0;border-radius:0;width:44px;font-size:20px;padding:0}
+.step output{min-width:3ch;text-align:center;font:700 18px "Space Grotesk",sans-serif}
+.buy small{color:var(--mute);font-size:13px;line-height:1.3}
+.card.blocked .pic,.card.blocked .price,.card.blocked .mets{opacity:.45}
+aside{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+aside h2{margin:0 0 10px;font-size:24px}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lines small{color:var(--mute);font-size:13px;grid-column:1}
+.lines .r{text-align:right;font-weight:600}
+.empty{color:var(--mute);font-size:15px}
+.tot{display:grid;gap:6px;margin:14px 0 0;font-size:15px}
+.tot div{display:flex;justify-content:space-between;gap:12px}
+.tot .big{font:700 22px "Space Grotesk",sans-serif;border-top:2px solid var(--ink);padding-top:8px;margin-top:4px}
+.tot .big span:last-child{color:var(--pink)}
+.tot .mu{color:var(--mute)}
+.warn{color:var(--pink);font-weight:600;font-size:14px;margin:8px 0 0}
+details{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:160px;font:14px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft);color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:0 0 12px}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="row">
+   <div>
+    <h1>Flip shop</h1>
+    <p>Shop bulk packs to resell. Every card shows what one sale really leaves you after fees, postage and packaging.</p>
+   </div>
+   <label class="bud" for="budget">Budget<span class="in">$<input id="budget" type="number" min="0" step="5" inputmode="decimal" value="100"></span></label>
+  </div>
+  <div class="figs">
+   <div><b id="fSpent">$0</b><small>in cart</small></div>
+   <div><b id="fLeft">$0</b><small>left to spend</small></div>
+   <div class="hot"><b id="fProfit">$0</b><small>expected profit, 30 days</small></div>
+   <div><b id="fRet">0%</b><small>return on spend</small></div>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <div class="tools">
+   <button class="pri" id="auto" type="button">Fill cart with agent's picks</button>
+   <button id="clear" type="button">Empty cart</button>
+   <span class="gap"></span>
+   <label for="hideBad"><input type="checkbox" id="hideBad"> Hide blocked</label>
+   <select id="sort" aria-label="Sort products">
+    <option value="ratio">Best expected return</option>
+    <option value="profit">Most profit per unit</option>
+    <option value="roi">Highest ROI</option>
+    <option value="cheap">Cheapest pack</option>
+   </select>
+  </div>
+  <p class="note" id="sampleNote" hidden>These are made-up sample items, not real listings. Add your own below, or run <code>flip-agent shop --items candidates.csv</code>.</p>
+  <div class="layout">
+   <section class="grid" id="grid" aria-label="Products"></section>
+   <aside aria-label="Cart">
+    <h2>Cart</h2>
+    <ul class="lines" id="lines"></ul>
+    <div class="tot" id="tot"></div>
+   </aside>
+  </div>
+
+  <details>
+   <summary>Load your own items (paste CSV)</summary>
+   <p class="note">Same columns as candidates.csv: name, source, lot_price, units, inbound_shipping, weight_oz, sell_price, sell_through, platform, risk, url, image (optional extra: product_id, orders, rating). Leave sell_price empty to type it on the card. url is the product page to buy from. For photos, put files in an images folder next to this page and set image to images/name.jpg. Separate several risks with “;”.</p>
+   <textarea id="csvIn" spellcheck="false"></textarea>
+   <p class="tools"><button class="pri" id="load" type="button">Load items</button><button id="reset" type="button">Back to agent's list</button><span id="loadMsg" class="note"></span></p>
+  </details>
+
+  <details>
+   <summary>Fee and postage assumptions</summary>
+   <p class="note">Estimates. Check each site's current fee page, set the real numbers in flip-agent.toml, then rerun <code>flip-agent shop</code>.</p>
+   <div class="scroll"><table id="feeTbl"></table></div>
+   <p class="note" id="otherCfg"></p>
+  </details>
+ </div>
+</main>
+
+<script id="cfg" type="application/json">__CONFIG__</script>
+<script id="seed" type="application/json">__ITEMS__</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=(n,d=2)=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const C=JSON.parse($('cfg').textContent);
+const SEED=JSON.parse($('seed').textContent).trim();
+const KEY='flipshop:'+(C.key||'');
+const BLOCK=new Set(['counterfeit','brand','trademark','recalled','battery-hazmat','cosmetic-unsealed']);
+const IMG=v=>/^images\/[\w.-]+\.(jpe?g|png|gif|webp)$/i.test(v||'')?v:'';
+const LINK=v=>{try{const u=new URL(v);return /^https?:$/.test(u.protocol)?u.href:''}catch(e){return ''}};
+const PNAME={ebay:'eBay',mercari:'Mercari',poshmark:'Poshmark',fb_local:'FB local pickup',fb_shipped:'FB shipped'};
+
+function parseCSV(t){
+ const rows=[];let r=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+  else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()))rows.push(r);r=[]}
+  else f+=c}
+ r.push(f);if(r.some(x=>x.trim()))rows.push(r);
+ const h=rows.shift().map(x=>x.trim().toLowerCase());
+ return rows.map((v,i)=>{const o={};h.forEach((k,j)=>o[k]=(v[j]??'').trim());o.id=o.product_id?'ae'+o.product_id:i+':'+o.name;return o});
+}
+const ship=oz=>C.outbound_shipping_by_oz.find(([w])=>oz<=w)[1];
+const fee=(pr,p)=>Math.max(pr*p.pct+p.fixed,p.min_fee||0);
+
+let S={budget:C.budget||100,cart:{},plat:{},sell:{},sort:'ratio',hide:false,csv:''};
+let items=[],shopText='';
+
+function ev(c){
+ const plat=S.plat[c.id]||c.platform,p=C.platforms[plat]||C.platforms.ebay;
+ const units=Math.max(1,parseInt(c.units)||1),price=+(S.sell?.[c.id]??c.sell_price)||0;
+ const lot=(+c.lot_price||0)+(+c.inbound_shipping||0),uc=lot/units;
+ const sp=p.seller_pays_ship?ship(+c.weight_oz||0):0,f=fee(price,p),pk=C.packaging_cost_per_unit;
+ const net=price-f-sp-pk,st=Math.min(1,Math.max(0,+c.sell_through||0));
+ const ret=units*(st*net+(1-st)*uc*C.unsold_salvage_rate);
+ const risks=(c.risk||'').toLowerCase().split(';').map(s=>s.trim()).filter(Boolean);
+ const bad=risks.filter(r=>BLOCK.has(r)),flags=[];
+ if(!price)flags.push('Needs your resale price');else if(net-uc<C.min_net_per_unit)flags.push('Thin margin');
+ if(/^(temu|shein)$/i.test(c.source))flags.push('Buyers may know the source price');
+ risks.filter(r=>!BLOCK.has(r)).forEach(r=>flags.push(r));
+ const ok=price>0&&!bad.length&&ret>lot&&lot>0;
+ return {c,plat,units,price,lot,uc,sp,f,pk,net,st,ret,profit:net-uc,roi:uc?(net-uc)/uc:0,exp:ret-lot,ratio:lot?ret/lot:0,bad,flags,ok,
+  name:c.name.replace(/^EXAMPLE\s+/i,'').replace(/^['"]?\w/,m=>m.toUpperCase()),sample:/^EXAMPLE\s/i.test(c.name)};
+}
+function plan(list,budget){
+ let left=budget;const out={};
+ [...list].filter(i=>i.ok).sort((a,b)=>b.ratio-a.ratio).forEach(i=>{
+  const n=Math.floor(Math.min(left,budget*C.max_share_per_item)/i.lot);
+  if(n>0){out[i.c.id]=n;left-=n*i.lot}});
+ return out;
+}
+
+const ART={
+ lights:`<ellipse cx="100" cy="104" rx="56" ry="7" fill="#06222e" opacity=".12"/><circle cx="100" cy="60" r="40" fill="#e9eef0"/><circle cx="100" cy="60" r="40" fill="none" stroke="#b9c8ce" stroke-width="8"/><circle cx="100" cy="60" r="15" fill="#c9d6db"/><circle cx="100" cy="60" r="7" fill="#9cb0b8"/>${[0,1,2,3,4,5,6,7,8,9].map(k=>{const a=k*0.628;return `<circle cx="${100+40*Math.cos(a)}" cy="${60+40*Math.sin(a)}" r="4" fill="${['#ff2e7e','#ffd23f','#3fc1ff','#7cf29c'][k%4]}"/>`}).join('')}<path d="M140 60 C160 62 168 80 186 84" stroke="#b9c8ce" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="160" cy="68" r="4" fill="#ff2e7e"/><circle cx="178" cy="81" r="4" fill="#3fc1ff"/>`,
+ stand:`<ellipse cx="100" cy="106" rx="50" ry="6" fill="#06222e" opacity=".12"/><path d="M64 104 L136 104 L130 96 L70 96Z" fill="#5b8fa3"/><path d="M92 98 L118 34 L126 38 L104 98Z" fill="#7aa9bb"/><rect x="74" y="18" width="40" height="76" rx="7" transform="rotate(-14 94 56)" fill="#06222e"/><rect x="78" y="24" width="32" height="62" rx="3" transform="rotate(-14 94 56)" fill="#3fc1ff" opacity=".85"/><path d="M80 26 l20 -5 l-14 30z" transform="rotate(-14 94 56)" fill="#fff" opacity=".35"/><path d="M70 96 L130 96 L128 92 L72 92Z" fill="#9cc6d4"/>`,
+ clip:`<ellipse cx="100" cy="104" rx="52" ry="6" fill="#06222e" opacity=".12"/><path d="M52 52 Q100 20 148 52 L140 60 Q100 36 60 60Z" fill="#ff2e7e"/>${[0,1,2,3,4,5].map(k=>`<path d="M${62+k*15} ${58-(k==0||k==5?0:6)} q4 30 -6 40" stroke="${k%2?'#ff2e7e':'#e01c68'}" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}<path d="M60 52 Q100 28 140 52" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>`,
+ bag:`<ellipse cx="100" cy="106" rx="56" ry="6" fill="#06222e" opacity=".12"/><path d="M76 44 Q100 6 124 44" stroke="#06222e" stroke-width="7" fill="none"/><path d="M56 44 L144 44 L152 102 L48 102Z" fill="#c78a5c"/><path d="M56 44 L144 44 L146 58 L54 58Z" fill="#a96f45"/><rect x="92" y="54" width="16" height="10" rx="2" fill="#ffd23f"/><path d="M58 50 L66 98" stroke="#fff" stroke-width="3" opacity=".3"/>`,
+ kit:`<ellipse cx="100" cy="106" rx="60" ry="6" fill="#06222e" opacity=".12"/><rect x="46" y="44" width="108" height="58" rx="4" fill="#ffd23f"/><rect x="46" y="44" width="108" height="14" fill="#f0bd17"/>${['#ff2e7e','#3fc1ff','#7cf29c','#06222e','#ff8a3d','#8f7aa8'].map((col,k)=>`<rect x="${58+k*15}" y="${18+(k%2)*6}" width="9" height="34" rx="2" fill="${col}"/><path d="M${58+k*15} ${18+(k%2)*6} l4.5 -9 l4.5 9z" fill="${col}"/>`).join('')}<circle cx="100" cy="78" r="12" fill="#fff" opacity=".7"/><path d="M94 78 l4 4 l8 -9" stroke="#f0bd17" stroke-width="3" fill="none"/>`,
+ box:`<ellipse cx="100" cy="106" rx="58" ry="6" fill="#06222e" opacity=".12"/><path d="M50 46 L100 30 L150 46 L100 62Z" fill="#e3b680"/><path d="M50 46 L100 62 L100 104 L50 88Z" fill="#c9965b"/><path d="M150 46 L100 62 L100 104 L150 88Z" fill="#b07f46"/><path d="M75 38 L125 54 L125 66 L75 50Z" fill="#fff" opacity=".35"/>`
+};
+const kind=n=>/led|light/i.test(n)?'lights':/stand|phone/i.test(n)?'stand':/clip|hair/i.test(n)?'clip':/bag|purse|tote/i.test(n)?'bag':/craft|kit|toy|crayon/i.test(n)?'kit':'box';
+
+function card(i,rank){
+ const n=S.cart[i.c.id]||0,id=esc(i.c.id);
+ const parts=[['Item',i.uc,'var(--c-cost)'],['Fees',i.f,'var(--c-fee)'],['Postage',i.sp,'var(--c-ship)'],['Pack',i.pk,'var(--c-pack)'],[i.profit>=0?'Profit':'Loss',Math.abs(i.profit),'var(--c-prof)']];
+ const scale=Math.max(i.price,i.uc+i.f+i.sp+i.pk)||1;
+ const opts=Object.keys(C.platforms).map(k=>`<option value="${k}"${k==i.plat?' selected':''}>${esc(PNAME[k]||k)}</option>`).join('');
+ return `<article class="card${n?' in':''}${i.bad.length?' blocked':''}">
+ <div class="pic${IMG(i.c.image)?' photo':''}">${IMG(i.c.image)?`<img src="${esc(IMG(i.c.image))}" alt="${esc(i.name)}" loading="lazy">`:`<svg viewBox="0 0 200 120" role="img" aria-label="${esc(i.name)}">${ART[kind(i.name)]}</svg>`}
+  <span class="badge">${esc(i.c.source)}</span>${rank&&i.ok?`<span class="rank">#${rank} pick</span>`:''}</div>
+ <div class="body">
+  <h3>${esc(i.name)}</h3>
+  <div class="price"><span class="num">${usd(i.lot)}</span><span>for ${i.units} · ${usd(i.uc)} each${+i.c.inbound_shipping?' incl. shipping':''}</span></div>
+  ${i.c.orders||i.c.rating?`<div class="stats">${i.c.orders?`<span><b>${esc(Number(i.c.orders).toLocaleString('en-US'))}</b> recent orders</span>`:''}${i.c.rating?`<span><b>${esc(i.c.rating)}</b> positive</span>`:''}</div>`:''}
+  <div class="sell${i.price?'':' need'}"><label for="sp-${id}">Sells for</label> <span class="pin">$<input id="sp-${id}" data-sell="${id}" type="number" min="0" step="0.5" inputmode="decimal" placeholder="?" value="${i.price||''}"></span> on <select data-plat="${id}" aria-label="Selling site for ${esc(i.name)}">${opts}</select></div>
+  ${!i.price?`<p class="nolink">Look up what this sells for on eBay, then type the price above to see fees, postage and profit.</p>`:`<div class="bar" title="Where one ${usd(i.price)} sale goes">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/scale*100}%;background:${p[2]}"></i>`).join('')}</div>
+  <ul class="brk">${parts.map(p=>`<li style="--c:${p[2]}">${p[0]} <b${p[0]=='Loss'?' class="neg"':''}>${usd(p[1])}</b></li>`).join('')}</ul>
+  <div class="mets">
+   <div><b class="${i.profit<0?'neg':''}">${usd(i.profit)}</b><small>profit / unit</small></div>
+   <div><b class="${i.roi<0?'neg':''}">${Math.round(i.roi*100)}%</b><small>ROI</small></div>
+   <div><b class="${i.exp<0?'neg':''}">${usd(i.exp)}</b><small>exp. per pack</small></div>
+  </div>`}
+  <div class="flags">${i.bad.map(b=>`<span class="bad">Blocked: ${esc(b)}</span>`).join('')}${i.flags.map(f=>`<span>${esc(f)}</span>`).join('')}<span>${Math.round(i.st*100)}% sell in 30 days</span><a class="ebay" href="https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(i.name.split(' ').slice(0,6).join(' '))}&LH_Sold=1&LH_Complete=1" target="_blank" rel="noopener">eBay sold prices ↗</a></div>
+  <div class="buy">
+   <div class="step"><button type="button" data-q="${id}" data-d="-1" aria-label="Remove one pack"${n?'':' disabled'}>−</button><output aria-live="polite">${n}</output><button type="button" data-q="${id}" data-d="1" aria-label="Add one pack"${i.bad.length||!i.price?' disabled':''}>+</button></div>
+   <small>${i.bad.length?"The agent won't buy this.":!i.price?'Add a resale price first':n?`${n*i.units} units · ${usd(n*i.lot)}`:'packs in cart'}</small>
+  </div>
+  ${i.bad.length?'':LINK(i.c.url)?`<a class="shop" href="${esc(LINK(i.c.url))}" target="_blank" rel="noopener">Buy on ${esc(i.c.source)} ↗</a>`:`<p class="nolink">No product link yet. Add one in the url column.</p>`}
+ </div></article>`;
+}
+
+function render(){
+ const list=items.map(ev),pl=plan(list,S.budget);
+ const order=Object.keys(pl).map(k=>list.find(i=>i.c.id==k)).sort((a,b)=>b.ratio-a.ratio).map(i=>i.c.id);
+ const key={ratio:i=>-i.ratio,profit:i=>-i.profit,roi:i=>-i.roi,cheap:i=>i.lot}[S.sort];
+ const shown=list.filter(i=>!(S.hide&&i.bad.length)).sort((a,b)=>(a.bad.length-b.bad.length)||key(a)-key(b));
+ $('grid').innerHTML=shown.map(i=>card(i,order.indexOf(i.c.id)+1)).join('')||'<p class="empty">No items to show.</p>';
+ $('sampleNote').hidden=!list.some(i=>i.sample);
+ const inCart=list.filter(i=>S.cart[i.c.id]);
+ const spent=inCart.reduce((s,i)=>s+S.cart[i.c.id]*i.lot,0),
+  back=inCart.reduce((s,i)=>s+S.cart[i.c.id]*i.ret,0),
+  units=inCart.reduce((s,i)=>s+S.cart[i.c.id]*i.units,0),
+  floor=inCart.reduce((s,i)=>s+S.cart[i.c.id]*i.lot*C.unsold_salvage_rate,0),
+  best=inCart.reduce((s,i)=>s+S.cart[i.c.id]*i.units*i.net,0),
+  profit=back-spent,left=S.budget-spent;
+ $('fSpent').textContent=usd(spent,0);$('fLeft').textContent=usd(left,0);
+ $('fProfit').textContent=usd(profit,0);$('fRet').textContent=spent?Math.round(profit/spent*100)+'%':'0%';
+ $('meter').style.width=Math.min(100,S.budget?spent/S.budget*100:0)+'%';
+ $('lines').innerHTML=inCart.length?inCart.map(i=>{const n=S.cart[i.c.id];return `<li><span>${esc(i.name)}</span><span class="r">${usd(n*i.lot)}</span><small>${n} pack${n>1?'s':''} · ${n*i.units} units on ${esc(PNAME[i.plat]||i.plat)}</small><small class="r ${i.exp<0?'neg':''}" style="grid-column:2">${i.exp>=0?'+':''}${usd(n*i.exp)}</small></li>`}).join(''):'<li class="empty">Nothing yet. Add packs with +, or let the agent fill the cart.</li>';
+ $('tot').innerHTML=inCart.length?`
+  <div><span>Units to list</span><b>${units}</b></div>
+  <div><span>Cash back if all sell</span><b>${usd(best)}</b></div>
+  <div><span>Expected back in 30 days</span><b>${usd(back)}</b></div>
+  <div class="mu"><span>Worst case (nothing sells)</span><span>${usd(floor)}</span></div>
+  <div class="big"><span>Expected profit</span><span>${usd(profit)}</span></div>
+  ${left<0?`<p class="warn">Over budget by ${usd(-left)}.</p>`:''}
+  <div class="slist"><h3>Shopping list</h3><ol>${inCart.map(i=>{const n=S.cart[i.c.id],u=LINK(i.c.url);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(i.name)}</a>`:esc(i.name)}: ${n} pack${n>1?'s':''} from ${esc(i.c.source)}, ${usd(n*i.lot)}</li>`}).join('')}</ol>
+  <button type="button" id="copyList">Copy shopping list</button></div>`:'';
+ shopText=inCart.map(i=>{const n=S.cart[i.c.id];return `${i.name}: ${n} pack${n>1?'s':''} from ${i.c.source}, ${usd(n*i.lot)}${LINK(i.c.url)?' '+LINK(i.c.url):''}`}).join('\n')+`\nTotal: ${usd(spent)}`;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+
+function loadItems(){items=parseCSV(S.csv||SEED);}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-q]');
+ if(b){const id=b.dataset.q;S.cart[id]=Math.max(0,(S.cart[id]||0)+ +b.dataset.d);if(!S.cart[id])delete S.cart[id];render();}
+});
+document.addEventListener('click',async e=>{
+ if(e.target.id!='copyList')return;
+ try{await navigator.clipboard.writeText(shopText);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked: select the list instead'}
+ setTimeout(()=>e.target.textContent='Copy shopping list',2000);
+});
+document.addEventListener('change',e=>{const d=e.target.dataset||{};if(d.plat){S.plat[d.plat]=e.target.value;render();}if(d.sell){S.sell=S.sell||{};const v=parseFloat(e.target.value);if(v>0)S.sell[d.sell]=v;else delete S.sell[d.sell];render();}});
+$('budget').addEventListener('input',e=>{S.budget=Math.max(0,+e.target.value||0);render()});
+$('sort').addEventListener('change',e=>{S.sort=e.target.value;render()});
+$('hideBad').addEventListener('change',e=>{S.hide=e.target.checked;render()});
+$('auto').addEventListener('click',()=>{S.cart=plan(items.map(ev),S.budget);render()});
+$('clear').addEventListener('click',()=>{S.cart={};render()});
+$('load').addEventListener('click',()=>{
+ try{const t=$('csvIn').value.trim(),p=parseCSV(t);if(!p.length||!('lot_price' in p[0]))throw 0;S.csv=t;S.cart={};S.plat={};S.sell={};loadItems();render();$('loadMsg').textContent=`Loaded ${p.length} items.`}
+ catch(_){$('loadMsg').textContent='Could not read that. Keep the header row from candidates.csv.'}
+});
+$('reset').addEventListener('click',()=>{S.csv='';S.cart={};S.plat={};S.sell={};$('csvIn').value=SEED;loadItems();render();$('loadMsg').textContent=''});
+
+$('feeTbl').innerHTML='<thead><tr><th>Site</th><th>Fee</th><th>Fixed</th><th>You pay postage</th></tr></thead><tbody>'+Object.entries(C.platforms).map(([k,p])=>`<tr><td>${esc(PNAME[k]||k)}</td><td>${(p.pct*100).toFixed(1)}%${p.min_fee?` (min $${p.min_fee})`:''}</td><td>${usd(p.fixed)}</td><td>${p.seller_pays_ship?'Yes':'No'}</td></tr>`).join('')+'</tbody>';
+$('otherCfg').textContent=`Postage by weight: ${C.outbound_shipping_by_oz.map(([w,c])=>(w>999?'heavier':'up to '+w+' oz')+' '+usd(c)).join(', ')}. Packaging ${usd(C.packaging_cost_per_unit)} a unit. Unsold units assumed to recover ${Math.round(C.unsold_salvage_rate*100)}% of cost. No item takes more than ${Math.round(C.max_share_per_item*100)}% of the budget in the agent's picks.`;
+
+function start(d){
+ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+ if(d&&d.cart)Object.assign(S,d);
+ $('budget').value=S.budget;$('sort').value=S.sort;$('hideBad').checked=S.hide;$('csvIn').value=S.csv||SEED;
+ loadItems();
+ let seen=false;try{seen=!!localStorage.getItem(KEY+':seen');localStorage.setItem(KEY+':seen','1')}catch(e){}
+ if(!Object.keys(S.cart).length&&!seen)S.cart=plan(items.map(ev),S.budget);
+ render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

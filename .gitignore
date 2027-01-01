@@ -8,6 +8,8 @@ dist/
 .pytest_cache/
 *.db
 flip-agent.toml
+flip-shop.html
+candidates.csv
 .env
 .vscode/
 node_modules/

@@ -18,6 +18,14 @@ home = 18.0
 clothing = 7.0
 toys = 15.0
 
+# Flip shop page (flip-agent shop)
+[shop]
+budget = 100.0
+max_share_per_item = 0.4        # most of the budget one item can take
+packaging_cost_per_unit = 0.35
+unsold_salvage_rate = 0.3       # share of cost recovered on unsold units
+min_net_per_unit = 3.0          # below this an item is flagged "Thin margin"
+
 # Fee overrides. The built-in rates are approximate; check each
 # marketplace's current fee page and set real numbers here.
 [fees.ebay]

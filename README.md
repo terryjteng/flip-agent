@@ -51,6 +51,7 @@ You can also run it without installing: `python -m flip_agent scan` from inside 
 | `scan [-q text] [--max-price N] [-c category] [--only buy\|watch\|pass] [-n N]` | Evaluate and rank every listing from a source (with `--source ebay` or `aliexpress`, `-q` is the live search) |
 | `evaluate TITLE PRICE [--category] [--condition] [--shipping-in] [--match-key]` | Check one item you found |
 | `fees PRICE` | Compare what each platform takes |
+| `shop [--items file.csv] [--budget N] [-o file.html] [--open]` | Build the Flip shop page for planning bulk buys |
 | `inv add TITLE COST [--category] [--source] [--date]` | Record a purchase |
 | `inv list [--status bought\|listed\|sold]` | Show inventory |
 | `inv list-item ID PRICE [--platform]` | Mark an item listed |
@@ -88,6 +89,14 @@ To add a source, subclass `Source` in `src/flip_agent/sources/`, implement `list
 
 Copy `config.example.toml` to `flip-agent.toml` (git-ignored) to set profit targets, per-category shipping costs, and fee rates. **The built-in fee rates are approximate.** Marketplaces change fees often and by category, so check current rates before relying on the numbers.
 
+## Flip shop
+
+`flip-agent shop --open` builds `flip-shop.html`, a single page for planning bulk buys. It needs no keys or server. Each pack shows cost, fees, postage and profit per unit, with a cart that tracks your budget and makes a shopping list. Counterfeit, recalled and similar risky items are blocked.
+
+Without `--items` it uses made-up samples. To use your own, save them as `candidates.csv` (git-ignored) and run `flip-agent shop --items candidates.csv --open`. Required columns: `name,lot_price,units`. Optional: `source,inbound_shipping,weight_oz,sell_price,sell_through,platform,risk,url,image,product_id,orders,rating`. `platform` is `ebay`, `mercari`, `poshmark`, `fb_local` or `fb_shipped`. Leave `sell_price` empty to type it on the page.
+
+Fees come from `[fees.*]` and the other assumptions from `[shop]` in `flip-agent.toml`.
+
 ## Dashboard
 
 `dashboard/` is a React (Vite + Tailwind) dashboard, and `api/` holds the Python functions behind it (`src/flip_agent/web.py`). It is deployed on Vercel behind a password.
@@ -119,6 +128,7 @@ src/flip_agent/
   inventory.py    SQLite inventory and reporting
   config.py       TOML settings
   cli.py          command-line interface
+  shop.py         Flip shop page builder
   live.py         live scans: find listings, price each on eBay
   report.py       evaluate on every platform, build the dashboard JSON
   web.py          the dashboard's JSON API
