@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import webbrowser
+from pathlib import Path
 
 from . import __version__
 from .agent import evaluate, max_buy_price, scan
@@ -14,6 +16,7 @@ from .inventory import STATUSES, Inventory
 from .live import BUY_SOURCES, find_listings, live_settings, price_listings
 from .models import Listing
 from .pricing import search_terms
+from .shop import read_items, render_shop, shop_config
 from .sources import SOURCES, get_source
 
 
@@ -138,6 +141,16 @@ def cmd_fees(args, settings) -> int:
     return 0
 
 
+def cmd_shop(args, settings) -> int:
+    items = read_items(args.items)
+    out = Path(args.out)
+    out.write_text(render_shop(items, shop_config(settings, args.budget)), encoding="utf-8")
+    print(f"Wrote {out} with {len(items)} items. Open it in your browser.")
+    if args.open:
+        webbrowser.open(out.resolve().as_uri())
+    return 0
+
+
 def cmd_inv(args, settings) -> int:
     db = args.db or settings.db_path
     with Inventory(db) as inv:
@@ -218,6 +231,13 @@ def build_parser() -> argparse.ArgumentParser:
     f = sub.add_parser("fees", help="compare platform fees at a sale price")
     f.add_argument("price", type=float)
     f.set_defaults(func=cmd_fees)
+
+    sh = sub.add_parser("shop", help="build the Flip shop page for planning bulk buys")
+    sh.add_argument("--items", help="CSV of packs to consider (default: made-up samples)")
+    sh.add_argument("--budget", type=float, help="starting budget (default from config)")
+    sh.add_argument("-o", "--out", default="flip-shop.html", help="file to write")
+    sh.add_argument("--open", action="store_true", help="open the page in your browser")
+    sh.set_defaults(func=cmd_shop)
 
     inv = sub.add_parser("inv", help="track inventory")
     inv.add_argument("--db", help="SQLite file (default from config)")
