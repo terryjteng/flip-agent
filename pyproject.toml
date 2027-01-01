@@ -21,7 +21,7 @@ flip-agent = "flip_agent.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-flip_agent = ["data/*.json"]
+flip_agent = ["data/*.json", "data/*.csv", "data/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
