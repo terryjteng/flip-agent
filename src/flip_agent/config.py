@@ -23,6 +23,7 @@ class Settings:
     db_path: str = "flip-agent.db"
     shipping_by_category: dict[str, float] = field(default_factory=dict)
     fees: dict[str, FeeSchedule] = field(default_factory=build_fee_table)
+    shop: dict = field(default_factory=dict)  # see shop.SHOP_DEFAULTS
 
     def shipping_for(self, category: str) -> float:
         return float(self.shipping_by_category.get(category, self.default_shipping_out))
@@ -58,4 +59,5 @@ def load_settings(path: str | Path | None = None) -> Settings:
             setattr(s, key, type(getattr(s, key))(agent[key]))
     s.shipping_by_category = {k: float(v) for k, v in raw.get("shipping", {}).items()}
     s.fees = build_fee_table(raw.get("fees"))
+    s.shop = dict(raw.get("shop", {}))
     return s
