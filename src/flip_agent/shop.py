@@ -1,9 +1,9 @@
 """Flip shop: a self-contained web page for planning bulk buys to resell.
 
 Reads a CSV of packs you could buy and writes one HTML file with profit per
-unit, a cart and a budget. Required columns: name, lot_price, units. Optional:
-source, inbound_shipping, weight_oz, sell_price, sell_through, platform, risk,
-url, image, product_id, orders, rating.
+unit, a cart and a budget. Required columns: name, lot_price, units. See COLUMNS
+for the optional ones. An item is only suggested once it has both links: url
+(the product page, at lot_price) and sell_url (a sale that supports sell_price).
 """
 
 from __future__ import annotations
@@ -20,7 +20,8 @@ from .fees import FeeSchedule
 DATA = Path(__file__).parent / "data"
 REQUIRED = ("name", "lot_price", "units")
 COLUMNS = ("name", "source", "lot_price", "units", "inbound_shipping", "weight_oz", "sell_price",
-           "sell_through", "platform", "risk", "url", "image", "product_id", "orders", "rating")
+           "sell_through", "platform", "risk", "url", "sell_url", "sell_url_price", "buyer_shipping",
+           "checked", "note", "image", "product_id", "orders", "rating")
 
 # Override any of these under [shop] in flip-agent.toml.
 SHOP_DEFAULTS = {
@@ -38,8 +39,13 @@ PLATFORMS = {
     "ebay": ("ebay", True),
     "mercari": ("mercari", True),
     "poshmark": ("poshmark", False),
+    "depop": ("depop", True),
+    "whatnot": ("whatnot", False),
+    "tiktok": ("tiktok", True),
+    "amazon": ("amazon", True),
     "fb_local": ("facebook", False),
     "fb_shipped": ("fb_shipped", True),
+    "offerup": ("local", False),
 }
 FB_SHIPPED = FeeSchedule("fb_shipped", percent=0.10, min_fee=0.80)
 
@@ -79,6 +85,8 @@ def shop_config(settings: Settings, budget: float | None = None) -> dict:
         fs = settings.fees.get(fee_name, FB_SHIPPED)
         cfg["platforms"][key] = {"pct": fs.percent, "fixed": fs.fixed, "min_fee": fs.min_fee,
                                  "seller_pays_ship": pays}
+    sites = json.loads((DATA / "sites.json").read_text(encoding="utf-8"))
+    cfg["sites"] = {"buy": sites["buy"], "sell": sites["sell"]}
     return cfg
 
 

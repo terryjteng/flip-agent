@@ -35,3 +35,5 @@ fixed = 0.40
 [fees.mercari]
 percent = 0.10
 fixed = 0.0
+
+# Also: depop, whatnot, tiktok, amazon, poshmark, fb_shipped

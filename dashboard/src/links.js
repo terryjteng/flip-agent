@@ -1,7 +1,23 @@
 // Links for listings and comps. Sample listings have no real URL, so when a
 // listing has none we link a search for its title on the marketplace it came from.
 
+import SITES from "../../src/flip_agent/data/sites.json";
+
 const q = (s) => encodeURIComponent(s);
+const words = (s) => s.trim().split(/\s+/);
+
+/** Fill a site's search URL (see sites.json) with search text. */
+const fill = (url, t) => url.replace("{q}", q(t)).replace("{dash}", q(words(t).join("-"))).replace("{under}", q(words(t).join("_")));
+const onHost = (url, host) => {
+  try {
+    return new URL(url).hostname.split(".").includes(host);
+  } catch {
+    return false;
+  }
+};
+
+/** The buy site a link belongs to, or null. */
+export const siteFromUrl = (url) => SITES.buy.find((s) => onHost(url, s.host)) || null;
 
 const CRAIGSLIST_CITIES = {
   "los angeles": "losangeles",
@@ -26,26 +42,14 @@ const SOURCE_SEARCH = {
     const host = craigslistHost(loc);
     return host ? `${host}/search/sss?query=${q(t)}` : google(t, "craigslist.org");
   },
-  offerup: (t) => `https://offerup.com/search?q=${q(t)}`,
-  facebook: (t) => `https://www.facebook.com/marketplace/search/?query=${q(t)}`,
-  goodwill: (t) => `https://shopgoodwill.com/categories/listing?st=${q(t)}`,
-  ebay: (t) => `https://www.ebay.com/sch/i.html?_nkw=${q(t)}`,
-  mercari: (t) => `https://www.mercari.com/search/?keyword=${q(t)}`,
   poshmark: (t) => `https://poshmark.com/search?query=${q(t)}`,
-  aliexpress: (t) => `https://www.aliexpress.us/w/wholesale-${encodeURIComponent(t.replace(/\s+/g, "-"))}.html`,
-  temu: (t) => `https://www.temu.com/search_result.html?search_key=${q(t)}`,
+  ...Object.fromEntries(SITES.buy.map((s) => [s.id, (t) => fill(s.url, t)])),
 };
 
 const SOURCE_LABEL = {
   craigslist: "Craigslist",
-  offerup: "OfferUp",
-  facebook: "FB Marketplace",
-  goodwill: "ShopGoodwill",
-  ebay: "eBay",
-  mercari: "Mercari",
   poshmark: "Poshmark",
-  aliexpress: "AliExpress",
-  temu: "Temu",
+  ...Object.fromEntries(SITES.buy.map((s) => [s.id, s.name])),
   wholesale: "Wholesale",
   import: "Imported",
 };
@@ -63,16 +67,7 @@ export function listingLink(listing) {
   return { href: google(listing.title), label: "Search the web", direct: false };
 }
 
-const BUY_ELSEWHERE = [
-  ["aliexpress", (t) => SOURCE_SEARCH.aliexpress(t)],
-  ["temu", (t) => SOURCE_SEARCH.temu(t)],
-  ["ebay", (t) => `https://www.ebay.com/sch/i.html?_nkw=${q(t)}&LH_BIN=1&_sop=15`],
-  ["facebook", SOURCE_SEARCH.facebook],
-  ["offerup", SOURCE_SEARCH.offerup],
-  ["craigslist", SOURCE_SEARCH.craigslist],
-  ["mercari", SOURCE_SEARCH.mercari],
-  ["goodwill", SOURCE_SEARCH.goodwill],
-];
+const BUY_ELSEWHERE = [...SITES.buy.map((s) => [s.id, SOURCE_SEARCH[s.id]]), ["craigslist", SOURCE_SEARCH.craigslist]];
 
 /** Short search text for a long marketplace title. */
 export function searchText(title) {
@@ -95,17 +90,8 @@ export function buyLinks(listing) {
 
 /** Recently sold listings for a title, to check the resale estimate. */
 export function soldLink(title, platform = "ebay") {
-  switch (platform) {
-    case "mercari":
-      return `https://www.mercari.com/search/?keyword=${q(title)}&status=sold_out`;
-    case "poshmark":
-      return `https://poshmark.com/search?query=${q(title)}&availability=sold_out`;
-    case "facebook":
-    case "local":
-      return SOURCE_SEARCH.facebook(title);
-    default:
-      return `https://www.ebay.com/sch/i.html?_nkw=${q(title)}&LH_Sold=1&LH_Complete=1`;
-  }
+  const id = { facebook: "fb_local", local: "fb_local" }[platform] || platform;
+  return fill((SITES.sell.find((s) => s.id === id) || SITES.sell[0]).url, title);
 }
 
 /** Where to list it for sale. */
@@ -116,4 +102,41 @@ export function sellLink(platform) {
     poshmark: "https://poshmark.com/create-listing",
     facebook: "https://www.facebook.com/marketplace/create/item",
   }[platform];
+}
+
+const COLUMNS = ["name", "source", "lot_price", "units", "inbound_shipping", "sell_price", "sell_through", "platform", "url", "sell_url", "sell_url_price", "checked", "note", "image", "product_id"];
+
+/** Hand results to the Flip shop page (same site, so via this browser's storage).
+ * Each keeps its own listing link and price, and the eBay listing closest to the
+ * resale estimate, whose price becomes the selling price so the two match. */
+export function sendToFlipShop(rows) {
+  const checked = new Date().toLocaleDateString("en-CA");
+  const items = rows.map((r) => {
+    const l = r.listing;
+    const units = l.quantity || 1;
+    const comp = (r.comps || [])
+      .filter((c) => c.url && c.sold_price > 0)
+      .sort((a, b) => Math.abs(a.sold_price - r.estimate.value) - Math.abs(b.sold_price - r.estimate.value))[0];
+    return {
+      name: l.title,
+      source: sourceLabel(l.source),
+      lot_price: (l.price * units).toFixed(2),
+      units,
+      inbound_shipping: (l.shipping_in * units).toFixed(2),
+      sell_price: comp ? comp.sold_price.toFixed(2) : "",
+      sell_through: 0.5,
+      platform: "ebay",
+      url: l.url,
+      sell_url: comp?.url || "",
+      sell_url_price: "",
+      checked,
+      note: comp?.kind === "asking" ? "The eBay link is a current asking price including shipping, not a completed sale." : "",
+      image: l.image_url,
+      product_id: l.id.replace(/\W+/g, "-") + (l.id.startsWith("import:") ? `-${Date.now()}` : ""),
+    };
+  });
+  const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = [COLUMNS.join(","), ...items.map((it) => COLUMNS.map((c) => cell(it[c])).join(","))].join("\n");
+  localStorage.setItem("flipshop:import", csv);
+  window.location.href = "/shop";
 }

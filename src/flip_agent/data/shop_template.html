@@ -53,6 +53,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 a.shop{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;padding:0 14px}
 a.shop:focus-visible{outline:2px solid var(--pink);outline-offset:2px}.nolink{font-size:13px;color:var(--mute);text-align:center;border:1px dashed var(--line);border-radius:10px;padding:10px}
 .tot .slist{display:block;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.slist h3{margin:0 0 8px;font-size:18px}.slist ol{margin:0 0 10px;padding-left:20px;font-size:15px;display:grid;gap:6px}.slist a{color:var(--ink);font-weight:600}.slist button{width:100%}
+a.sold{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none;padding:0 14px;text-align:center}
+a.sold:focus-visible,summary:focus-visible,.chips a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.links{display:grid;gap:8px}.links small{font-size:13px;color:var(--mute);line-height:1.4}.links .todo{border:1px dashed var(--pink);color:var(--ink);border-radius:10px;padding:10px;font-size:14px;text-align:center}
+.card details,.adder{margin-top:0;border-radius:10px;padding:0 12px;background:var(--soft)}.card summary{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chips a{font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 11px;text-decoration:none;background:var(--card)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:14px}.form label{display:grid;gap:3px;font-size:13px;color:var(--mute);align-content:end}.form .w{grid-column:1/-1}
+.form input,.form select{width:100%;font:400 16px Inter,sans-serif;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 10px}.form input:focus-visible{outline:2px solid var(--pink)}
+@media(min-width:760px){.adder .form{grid-template-columns:repeat(4,minmax(0,1fr))}}.adder{margin-bottom:18px;background:var(--card)}
 .badge{position:absolute;top:10px;left:10px;background:var(--top);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
 .rank{position:absolute;top:10px;right:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
 .body{padding:14px 16px 16px;display:grid;gap:10px;flex:1;align-content:start}
@@ -103,6 +111,7 @@ aside h2{margin:0 0 10px;font-size:24px}
 .warn{color:var(--pink);font-weight:600;font-size:14px;margin:8px 0 0}
 details{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary::after{content:"+";margin-left:auto;padding-left:12px;font-size:20px}details[open]>summary::after{content:"−"}
 textarea{width:100%;min-height:160px;font:14px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft);color:var(--ink)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-size:14px;width:100%}
@@ -147,7 +156,12 @@ th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white
     <option value="cheap">Cheapest pack</option>
    </select>
   </div>
-  <p class="note" id="sampleNote" hidden>These are made-up sample items, not real listings. Add your own below, or run <code>flip-agent shop --items candidates.csv</code>.</p>
+  <p class="note" id="sampleNote" hidden>Starter items: real listings with the prices shown on January 1, 2027. Prices and stock change, so open both links before you buy.</p>
+  <details class="adder" id="adder">
+   <summary>Add an item from Temu, Shein, Alibaba or any other site</summary>
+   <form class="form" id="addForm"></form>
+   <p class="note" id="addMsg" role="status"></p>
+  </details>
   <div class="layout">
    <section class="grid" id="grid" aria-label="Products"></section>
    <aside aria-label="Cart">
@@ -159,7 +173,7 @@ th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white
 
   <details>
    <summary>Load your own items (paste CSV)</summary>
-   <p class="note">Same columns as candidates.csv: name, source, lot_price, units, inbound_shipping, weight_oz, sell_price, sell_through, platform, risk, url, image (optional extra: product_id, orders, rating). Leave sell_price empty to type it on the card. url is the product page to buy from. For photos, put files in an images folder next to this page and set image to images/name.jpg. Separate several risks with “;”.</p>
+   <p class="note">Same columns as candidates.csv: name, source, lot_price, units, inbound_shipping, weight_oz, sell_price, sell_through, platform, risk, url, sell_url, sell_url_price, buyer_shipping, checked, note, image (optional extra: product_id, orders, rating). Leave sell_price empty to type it on the card. url is the product page to buy from. sell_url is a sold listing that supports sell_price. image can be an https link, or images/name.jpg for a file next to this page. Separate several risks with “;”.</p>
    <textarea id="csvIn" spellcheck="false"></textarea>
    <p class="tools"><button class="pri" id="load" type="button">Load items</button><button id="reset" type="button">Back to agent's list</button><span id="loadMsg" class="note"></span></p>
   </details>
@@ -185,9 +199,15 @@ const C=JSON.parse($('cfg').textContent);
 const SEED=JSON.parse($('seed').textContent).trim();
 const KEY='flipshop:'+(C.key||'');
 const BLOCK=new Set(['counterfeit','brand','trademark','recalled','battery-hazmat','cosmetic-unsealed']);
-const IMG=v=>/^images\/[\w.-]+\.(jpe?g|png|gif|webp)$/i.test(v||'')?v:'';
+const IMG=v=>/^images\/[\w.-]+\.(jpe?g|png|gif|webp)$/i.test(v||'')||/^https:\/\//i.test(v||'')?v:'';
 const LINK=v=>{try{const u=new URL(v);return /^https?:$/.test(u.protocol)?u.href:''}catch(e){return ''}};
-const PNAME={ebay:'eBay',mercari:'Mercari',poshmark:'Poshmark',fb_local:'FB local pickup',fb_shipped:'FB shipped'};
+const BUY=C.sites.buy,SELL=C.sites.sell,PNAME=Object.fromEntries(SELL.map(s=>[s.id,s.name]));
+const onHost=(u,h)=>{try{return new URL(u).hostname.split('.').includes(h)}catch(e){return false}};
+const find=(s,n)=>{const w=n.replace(/\([^)]*\)/g,'').trim().split(/\s+/).slice(0,7);return s.url.replace('{q}',encodeURIComponent(w.join(' '))).replace('{dash}',encodeURIComponent(w.join('-'))).replace('{under}',encodeURIComponent(w.join('_')))};
+const srcName=u=>{const s=BUY.find(s=>onHost(u,s.host));if(s)return s.name;try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const COLS='uid,name,source,lot_price,units,inbound_shipping,weight_oz,sell_price,sell_through,platform,risk,url,sell_url,sell_url_price,buyer_shipping,checked,note,image,product_id,orders,rating'.split(',');
+const toCSV=rows=>[COLS.join(','),...rows.map(r=>COLS.map(k=>'"'+String(k=='uid'?r.id:r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
 
 function parseCSV(t){
  const rows=[];let r=[],f='',q=false;
@@ -197,8 +217,8 @@ function parseCSV(t){
   else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()))rows.push(r);r=[]}
   else f+=c}
  r.push(f);if(r.some(x=>x.trim()))rows.push(r);
- const h=rows.shift().map(x=>x.trim().toLowerCase());
- return rows.map((v,i)=>{const o={};h.forEach((k,j)=>o[k]=(v[j]??'').trim());o.id=o.product_id?'ae'+o.product_id:i+':'+o.name;return o});
+ const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
+ return rows.map((v,i)=>{const o={};h.forEach((k,j)=>o[k]=(v[j]??'').trim());o.id=o.uid||(o.product_id?'ae'+o.product_id:i+':'+o.name);return o});
 }
 const ship=oz=>C.outbound_shipping_by_oz.find(([w])=>oz<=w)[1];
 const fee=(pr,p)=>Math.max(pr*p.pct+p.fixed,p.min_fee||0);
@@ -210,16 +230,22 @@ function ev(c){
  const plat=S.plat[c.id]||c.platform,p=C.platforms[plat]||C.platforms.ebay;
  const units=Math.max(1,parseInt(c.units)||1),price=+(S.sell?.[c.id]??c.sell_price)||0;
  const lot=(+c.lot_price||0)+(+c.inbound_shipping||0),uc=lot/units;
- const sp=p.seller_pays_ship?ship(+c.weight_oz||0):0,f=fee(price,p),pk=C.packaging_cost_per_unit;
+ const bs=+c.buyer_shipping||0,sp=p.seller_pays_ship&&!bs?ship(+c.weight_oz||0):0,f=fee(price+bs,p),pk=C.packaging_cost_per_unit;
  const net=price-f-sp-pk,st=Math.min(1,Math.max(0,+c.sell_through||0));
  const ret=units*(st*net+(1-st)*uc*C.unsold_salvage_rate);
  const risks=(c.risk||'').toLowerCase().split(';').map(s=>s.trim()).filter(Boolean);
  const bad=risks.filter(r=>BLOCK.has(r)),flags=[];
+ const buyL=LINK(c.url),site=SELL.find(s=>s.id==plat);
+ // The sale link only counts while the price and site still match what was checked against it.
+ const moved=(S.plat[c.id]&&S.plat[c.id]!=c.platform)||(S.sell?.[c.id]!=null&&+S.sell[c.id]!=+c.sell_price);
+ const sellL=!moved&&price>0&&site&&onHost(c.sell_url,site.host)?LINK(c.sell_url):'';
+ const age=c.checked?Math.floor((Date.parse(today())-Date.parse(c.checked))/864e5):null;
+ if(buyL&&sellL&&(age==null||age>7))flags.push(age==null?'Prices not checked yet':`Checked ${age} days ago: recheck`);
  if(!price)flags.push('Needs your resale price');else if(net-uc<C.min_net_per_unit)flags.push('Thin margin');
  if(/^(temu|shein)$/i.test(c.source))flags.push('Buyers may know the source price');
  risks.filter(r=>!BLOCK.has(r)).forEach(r=>flags.push(r));
- const ok=price>0&&!bad.length&&ret>lot&&lot>0;
- return {c,plat,units,price,lot,uc,sp,f,pk,net,st,ret,profit:net-uc,roi:uc?(net-uc)/uc:0,exp:ret-lot,ratio:lot?ret/lot:0,bad,flags,ok,
+ const ok=price>0&&!bad.length&&ret>lot&&lot>0&&!!buyL&&!!sellL;
+ return {c,plat,units,price,lot,uc,sp,f,pk,net,st,ret,profit:net-uc,roi:uc?(net-uc)/uc:0,exp:ret-lot,ratio:lot?ret/lot:0,bad,flags,ok,buyL,sellL,moved,site,bs,
   name:c.name.replace(/^EXAMPLE\s+/i,'').replace(/^['"]?\w/,m=>m.toUpperCase()),sample:/^EXAMPLE\s/i.test(c.name)};
 }
 function plan(list,budget){
@@ -238,7 +264,35 @@ const ART={
  kit:`<ellipse cx="100" cy="106" rx="60" ry="6" fill="#06222e" opacity=".12"/><rect x="46" y="44" width="108" height="58" rx="4" fill="#ffd23f"/><rect x="46" y="44" width="108" height="14" fill="#f0bd17"/>${['#ff2e7e','#3fc1ff','#7cf29c','#06222e','#ff8a3d','#8f7aa8'].map((col,k)=>`<rect x="${58+k*15}" y="${18+(k%2)*6}" width="9" height="34" rx="2" fill="${col}"/><path d="M${58+k*15} ${18+(k%2)*6} l4.5 -9 l4.5 9z" fill="${col}"/>`).join('')}<circle cx="100" cy="78" r="12" fill="#fff" opacity=".7"/><path d="M94 78 l4 4 l8 -9" stroke="#f0bd17" stroke-width="3" fill="none"/>`,
  box:`<ellipse cx="100" cy="106" rx="58" ry="6" fill="#06222e" opacity=".12"/><path d="M50 46 L100 30 L150 46 L100 62Z" fill="#e3b680"/><path d="M50 46 L100 62 L100 104 L50 88Z" fill="#c9965b"/><path d="M150 46 L100 62 L100 104 L150 88Z" fill="#b07f46"/><path d="M75 38 L125 54 L125 66 L75 50Z" fill="#fff" opacity=".35"/>`
 };
-const kind=n=>/led|light/i.test(n)?'lights':/stand|phone/i.test(n)?'stand':/clip|hair/i.test(n)?'clip':/bag|purse|tote/i.test(n)?'bag':/craft|kit|toy|crayon/i.test(n)?'kit':'box';
+ART.lamp=`<ellipse cx="100" cy="108" rx="44" ry="6" fill="#06222e" opacity=".12"/><circle cx="132" cy="52" r="42" fill="#ff8a3d" opacity=".35"/><circle cx="132" cy="52" r="30" fill="#ffd23f" opacity=".6"/><path d="M78 104 L78 58" stroke="#06222e" stroke-width="6"/><rect x="58" y="100" width="40" height="7" rx="3" fill="#06222e"/><circle cx="78" cy="50" r="17" fill="#06222e"/><circle cx="84" cy="50" r="10" fill="#ff8a3d"/>`;
+const kind=n=>/lamp/i.test(n)?'lamp':/\bled\b|light/i.test(n)?'lights':/stand|phone/i.test(n)?'stand':/clip|hair/i.test(n)?'clip':/bag|purse|tote/i.test(n)?'bag':/craft|kit|toy|crayon/i.test(n)?'kit':'box';
+
+const field=(k,label,v,o={})=>`<label class="${o.w?'w':''}">${label}<input name="${k}" value="${esc(v??'')}" type="${o.t||'number'}"${o.t?'':` min="0" step="${o.step||'0.01'}" inputmode="decimal"`}${o.req?' required':''}${o.ph?` placeholder="${o.ph}"`:''}></label>`;
+const sellSel=v=>`<label>Selling site<select name="platform">${SELL.map(s=>`<option value="${s.id}"${s.id==v?' selected':''}>${esc(s.name)}</option>`).join('')}</select></label>`;
+const fields=(c,add)=>`${field('url','Purchase link',c.url,{t:'url',w:1,req:1,ph:'https://www.temu.com/…'})}
+  ${field('name','Product name',c.name,{t:'text',w:1,req:1})}
+  ${field('lot_price','Pack price on that page ($)',c.lot_price,{req:1})}${field('units','Units in the pack',c.units||1,{step:1,req:1})}
+  ${field('inbound_shipping','Shipping you pay to get it ($)',c.inbound_shipping||0)}${field('weight_oz','Weight of one unit (oz)',c.weight_oz||8,{step:'any'})}
+  ${field('sell_url','Link to a sold listing',c.sell_url,{t:'url',w:1,ph:'https://www.mercari.com/us/item/…'})}
+  ${sellSel(c.platform)}${field('sell_price','Your selling price ($)',c.sell_price)}
+  ${field('sell_url_price','Price shown on the sold page ($)',c.sell_url_price)}${field('buyer_shipping','Shipping the buyer pays ($)',c.buyer_shipping||0)}
+  <button class="pri w" type="submit">${add?'Add item':'Save: I checked both prices today'}</button>`;
+const chips=(list,n)=>`<div class="chips">${list.map(s=>`<a href="${esc(find(s,n))}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('')}</div>`;
+function linkBox(i){
+ const c=i.c,shown=+c.sell_url_price||i.price,when=c.checked&&!isNaN(Date.parse(c.checked))?new Date(c.checked+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+ return `<div class="links">
+  ${i.buyL?`<a class="shop" href="${esc(i.buyL)}" target="_blank" rel="noopener">Buy on ${esc(c.source)}: ${usd(+c.lot_price||0)} ↗</a>`:'<div class="todo">No purchase link yet. Add it under Edit links and prices.</div>'}
+  ${i.sellL?`<a class="sold" href="${esc(i.sellL)}" target="_blank" rel="noopener">Sells on ${esc(i.site.name)}: ${usd(shown)} ↗</a>`:`<div class="todo">${i.moved?'You changed the price or site, so the old sale link no longer matches. ':'No matching sale link yet. '}Find one under Compare sites.</div>`}
+  ${i.sellL&&Math.abs(shown-i.price)>=.01?`<small>The sale page shows ${usd(shown)}. You would list at ${usd(i.price)}${shown>i.price&&i.site.id=='mercari'?'; the rest is Mercari\'s buyer fee':''}.</small>`:''}
+  ${i.bs?`<small>The buyer pays ${usd(i.bs)} shipping on top.</small>`:''}
+  ${c.note?`<small>${esc(c.note)}</small>`:''}
+  ${when?`<small>Prices checked ${when}.</small>`:''}
+  </div>
+  <details data-d="c${esc(c.id)}"${OPEN.has('c'+c.id)?' open':''}><summary>Compare sites</summary><p class="note">Buy it for less:</p>${chips(BUY,i.name)}<p class="note">Sold prices:</p>${chips(SELL.filter(s=>s.sold),i.name)}<p class="note">Current asking prices:</p>${chips(SELL.filter(s=>!s.sold&&s.id!='fb_shipped'),i.name)}</details>
+  <details data-d="e${esc(c.id)}"${OPEN.has('e'+c.id)?' open':''}><summary>Edit links and prices</summary><form class="form" data-edit="${esc(c.id)}">${fields({...c,platform:i.plat,sell_price:i.price||''})}<button class="w" type="button" data-del="${esc(c.id)}">Remove this item</button></form></details>`;
+}
+const OPEN=new Set();
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.d;if(k)e.target.open?OPEN.add(k):OPEN.delete(k)},true);
 
 function card(i,rank){
  const n=S.cart[i.c.id]||0,id=esc(i.c.id);
@@ -253,19 +307,19 @@ function card(i,rank){
   <div class="price"><span class="num">${usd(i.lot)}</span><span>for ${i.units} · ${usd(i.uc)} each${+i.c.inbound_shipping?' incl. shipping':''}</span></div>
   ${i.c.orders||i.c.rating?`<div class="stats">${i.c.orders?`<span><b>${esc(Number(i.c.orders).toLocaleString('en-US'))}</b> recent orders</span>`:''}${i.c.rating?`<span><b>${esc(i.c.rating)}</b> positive</span>`:''}</div>`:''}
   <div class="sell${i.price?'':' need'}"><label for="sp-${id}">Sells for</label> <span class="pin">$<input id="sp-${id}" data-sell="${id}" type="number" min="0" step="0.5" inputmode="decimal" placeholder="?" value="${i.price||''}"></span> on <select data-plat="${id}" aria-label="Selling site for ${esc(i.name)}">${opts}</select></div>
-  ${!i.price?`<p class="nolink">Look up what this sells for on eBay, then type the price above to see fees, postage and profit.</p>`:`<div class="bar" title="Where one ${usd(i.price)} sale goes">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/scale*100}%;background:${p[2]}"></i>`).join('')}</div>
+  ${!i.price?`<p class="nolink">Look up what this sells for below, then type the price above to see fees, postage and profit.</p>`:`<div class="bar" title="Where one ${usd(i.price)} sale goes">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/scale*100}%;background:${p[2]}"></i>`).join('')}</div>
   <ul class="brk">${parts.map(p=>`<li style="--c:${p[2]}">${p[0]} <b${p[0]=='Loss'?' class="neg"':''}>${usd(p[1])}</b></li>`).join('')}</ul>
   <div class="mets">
    <div><b class="${i.profit<0?'neg':''}">${usd(i.profit)}</b><small>profit / unit</small></div>
    <div><b class="${i.roi<0?'neg':''}">${Math.round(i.roi*100)}%</b><small>ROI</small></div>
    <div><b class="${i.exp<0?'neg':''}">${usd(i.exp)}</b><small>exp. per pack</small></div>
   </div>`}
-  <div class="flags">${i.bad.map(b=>`<span class="bad">Blocked: ${esc(b)}</span>`).join('')}${i.flags.map(f=>`<span>${esc(f)}</span>`).join('')}<span>${Math.round(i.st*100)}% sell in 30 days</span><a class="ebay" href="https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(i.name.split(' ').slice(0,6).join(' '))}&LH_Sold=1&LH_Complete=1" target="_blank" rel="noopener">eBay sold prices ↗</a></div>
+  <div class="flags">${i.bad.map(b=>`<span class="bad">Blocked: ${esc(b)}</span>`).join('')}${i.flags.map(f=>`<span>${esc(f)}</span>`).join('')}<span>Assumes ${Math.round(i.st*100)}% sell in 30 days</span></div>
   <div class="buy">
    <div class="step"><button type="button" data-q="${id}" data-d="-1" aria-label="Remove one pack"${n?'':' disabled'}>−</button><output aria-live="polite">${n}</output><button type="button" data-q="${id}" data-d="1" aria-label="Add one pack"${i.bad.length||!i.price?' disabled':''}>+</button></div>
    <small>${i.bad.length?"The agent won't buy this.":!i.price?'Add a resale price first':n?`${n*i.units} units · ${usd(n*i.lot)}`:'packs in cart'}</small>
   </div>
-  ${i.bad.length?'':LINK(i.c.url)?`<a class="shop" href="${esc(LINK(i.c.url))}" target="_blank" rel="noopener">Buy on ${esc(i.c.source)} ↗</a>`:`<p class="nolink">No product link yet. Add one in the url column.</p>`}
+  ${i.bad.length?'':linkBox(i)}
  </div></article>`;
 }
 
@@ -275,7 +329,7 @@ function render(){
  const key={ratio:i=>-i.ratio,profit:i=>-i.profit,roi:i=>-i.roi,cheap:i=>i.lot}[S.sort];
  const shown=list.filter(i=>!(S.hide&&i.bad.length)).sort((a,b)=>(a.bad.length-b.bad.length)||key(a)-key(b));
  $('grid').innerHTML=shown.map(i=>card(i,order.indexOf(i.c.id)+1)).join('')||'<p class="empty">No items to show.</p>';
- $('sampleNote').hidden=!list.some(i=>i.sample);
+ $('sampleNote').hidden=!!S.csv;
  const inCart=list.filter(i=>S.cart[i.c.id]);
  const spent=inCart.reduce((s,i)=>s+S.cart[i.c.id]*i.lot,0),
   back=inCart.reduce((s,i)=>s+S.cart[i.c.id]*i.ret,0),
@@ -294,13 +348,32 @@ function render(){
   <div class="mu"><span>Worst case (nothing sells)</span><span>${usd(floor)}</span></div>
   <div class="big"><span>Expected profit</span><span>${usd(profit)}</span></div>
   ${left<0?`<p class="warn">Over budget by ${usd(-left)}.</p>`:''}
-  <div class="slist"><h3>Shopping list</h3><ol>${inCart.map(i=>{const n=S.cart[i.c.id],u=LINK(i.c.url);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(i.name)}</a>`:esc(i.name)}: ${n} pack${n>1?'s':''} from ${esc(i.c.source)}, ${usd(n*i.lot)}</li>`}).join('')}</ol>
+  <div class="slist"><h3>Shopping list</h3><ol>${inCart.map(i=>{const n=S.cart[i.c.id],u=LINK(i.c.url);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(i.name)}</a>`:esc(i.name)}: ${n} pack${n>1?'s':''} from ${esc(i.c.source)}, ${usd(n*i.lot)}${i.sellL?` (<a href="${esc(i.sellL)}" target="_blank" rel="noopener">sale</a>)`:''}</li>`}).join('')}</ol>
   <button type="button" id="copyList">Copy shopping list</button></div>`:'';
- shopText=inCart.map(i=>{const n=S.cart[i.c.id];return `${i.name}: ${n} pack${n>1?'s':''} from ${i.c.source}, ${usd(n*i.lot)}${LINK(i.c.url)?' '+LINK(i.c.url):''}`}).join('\n')+`\nTotal: ${usd(spent)}`;
- try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ shopText=inCart.map(i=>{const n=S.cart[i.c.id];return `${i.name}: ${n} pack${n>1?'s':''} from ${i.c.source}, ${usd(n*i.lot)}${i.buyL?' '+i.buyL:''}${i.sellL?`\n  Sells at ${usd(i.price)} on ${i.site.name}: ${i.sellL}`:''}`}).join('\n')+`\nTotal: ${usd(spent)}`;
+ try{localStorage.setItem(KEY,JSON.stringify(S));S.csv?localStorage.setItem('flipshop:csv',S.csv):localStorage.removeItem('flipshop:csv')}catch(e){}
 }
 
 function loadItems(){items=parseCSV(S.csv||SEED);}
+const saveItems=rows=>{S.csv=toCSV(rows);$('csvIn').value=S.csv;loadItems();render()};
+function readForm(f){
+ const o=Object.fromEntries(new FormData(f));o.source=srcName(o.url);
+ const site=SELL.find(s=>s.id==o.platform);
+ if(!LINK(o.url))return {err:'The purchase link needs to be a full https address.'};
+ if(o.sell_url&&!onHost(o.sell_url,site.host))return {err:`That sale link isn't on ${site.name}. Change the selling site or the link.`};
+ if(o.sell_url&&!(+o.sell_price>0))return {err:'Add the selling price that goes with that sale link.'};
+ if(o.sell_url_price&&+o.sell_price>+o.sell_url_price+.005)return {err:`Your selling price is above the ${usd(+o.sell_url_price)} on the sold page.`};
+ return {o:{...o,checked:today()}};
+}
+$('addForm').innerHTML=fields({platform:'mercari'},1);
+document.addEventListener('submit',e=>{
+ const f=e.target,id=f.dataset.edit;if(f.id!='addForm'&&id==null)return;e.preventDefault();
+ const {o,err}=readForm(f);
+ if(err){if(id==null)$('addMsg').textContent=err;else{let m=f.querySelector('.warn');if(!m){m=document.createElement('p');m.className='warn w';f.append(m)}m.textContent=err}return}
+ if(id==null){saveItems([...items,{...o,sell_through:'0.5',id:'u'+Date.now()}]);f.reset();$('addMsg').textContent=`Added ${o.name}.`}
+ else{delete S.sell?.[id];delete S.plat[id];OPEN.delete('e'+id);saveItems(items.map(r=>r.id==id?{...r,...o,note:r.url==o.url&&+r.lot_price==+o.lot_price&&r.sell_url==o.sell_url?r.note:''}:r))}
+});
+document.addEventListener('click',e=>{const id=e.target.dataset?.del;if(id==null)return;delete S.cart[id];saveItems(items.filter(r=>r.id!=id))});
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-q]');
@@ -331,6 +404,11 @@ $('home').hidden=!/^\/shop\/?$/.test(location.pathname); // only on the hosted s
 function start(d){
  try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
  if(d&&d.cart)Object.assign(S,d);
+ try{
+  S.csv=localStorage.getItem('flipshop:csv')||S.csv;
+  const sent=localStorage.getItem('flipshop:import'); // items sent from the dashboard
+  if(sent){localStorage.removeItem('flipshop:import');const old=S.csv?parseCSV(S.csv):[],add=parseCSV(sent),ids=new Set(add.map(r=>r.id));S.csv=toCSV([...add,...old.filter(r=>!ids.has(r.id))])}
+ }catch(e){}
  $('budget').value=S.budget;$('sort').value=S.sort;$('hideBad').checked=S.hide;$('csvIn').value=S.csv||SEED;
  loadItems();
  let seen=false;try{seen=!!localStorage.getItem(KEY+':seen');localStorage.setItem(KEY+':seen','1')}catch(e){}

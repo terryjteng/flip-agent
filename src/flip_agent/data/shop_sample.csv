@@ -1,6 +1,5 @@
-name,source,lot_price,units,inbound_shipping,weight_oz,sell_price,sell_through,platform,risk,url,image
-EXAMPLE LED strip lights (5-pack),AliExpress,18.00,5,0,6,16.99,0.6,ebay,,,
-EXAMPLE silicone phone stand (10-pack),Temu,9.50,10,0,3,8.99,0.4,mercari,,,
-EXAMPLE claw hair clips (12-pack),Shein,7.00,12,0,2,6.00,0.5,poshmark,,,
-EXAMPLE 'designer-style' handbag,DHgate,22.00,1,5,24,45.00,0.5,ebay,counterfeit,,
-EXAMPLE kids craft kit (4-pack),Walmart clearance,12.00,4,0,14,14.99,0.7,fb_local,,,
+name,source,lot_price,units,inbound_shipping,weight_oz,sell_price,sell_through,platform,risk,url,sell_url,sell_url_price,buyer_shipping,checked,note
+Flower hair claw clips (set of 6),AliExpress,2.52,1,0,3,9.00,0.5,mercari,,https://www.aliexpress.us/item/3256808943651123.html,https://www.mercari.com/us/item/m98307052337/,9.51,5.39,2027-01-01,"Choose the ""6pieces"" option. Sale price, ends Jan 7. Free shipping on AliExpress orders over $10."
+Mini USB sunset lamp (16 colors),AliExpress,4.18,1,0,8,10.00,0.5,mercari,,https://www.aliexpress.us/item/3256803925340052.html,https://www.mercari.com/us/item/m41371438507/,10.55,5.39,2027-01-01,The sold lamp is a used tripod version. Sale price ends Jan 7. Free shipping on AliExpress orders over $10.
+Rotating foldable tablet stand,AliExpress,7.75,1,0,14,12.00,0.5,mercari,,https://www.aliexpress.us/item/3256812224852575.html,https://www.mercari.com/us/item/m28759541591/,12.59,4.59,2027-01-01,The sold stand is listed as like new. Sale price ends Jan 7. Free shipping on AliExpress orders over $10.
+Folding laptop stand (10-pack),Alibaba,16.00,10,7.12,10,2.84,0.5,mercari,,https://www.alibaba.com/product-detail/Ergonomic-Flexible-Aluminum-Laptop-Stand-Portable_1601223885184.html,https://www.mercari.com/us/item/m28754177158/,3.12,4.99,2027-01-01,The page shows $1.60 each with a 10-piece minimum. Similar new stands sold this cheaply so it loses money.

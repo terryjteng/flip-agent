@@ -93,7 +93,9 @@ Copy `config.example.toml` to `flip-agent.toml` (git-ignored) to set profit targ
 
 `flip-agent shop --open` builds `flip-shop.html`, a single page for planning bulk buys. It needs no keys or server. Each pack shows cost, fees, postage and profit per unit, with a cart that tracks your budget and makes a shopping list. Counterfeit, recalled and similar risky items are blocked.
 
-Without `--items` it uses made-up samples. To use your own, save them as `candidates.csv` (git-ignored) and run `flip-agent shop --items candidates.csv --open`. Required columns: `name,lot_price,units`. Optional: `source,inbound_shipping,weight_oz,sell_price,sell_through,platform,risk,url,image,product_id,orders,rating`. `platform` is `ebay`, `mercari`, `poshmark`, `fb_local` or `fb_shipped`. Leave `sell_price` empty to type it on the page.
+Every item has two links: the product page at the purchase price, and a sale on the selling site that supports the selling price. Items missing either one are never suggested, and changing a price or selling site drops the old sale link until you add one that matches. **Compare sites** searches Temu, Shein, Alibaba, AliExpress, DHgate, Walmart and more (the list is `src/flip_agent/data/sites.json`). Most of those sites have no price API, so open the links to confirm prices before buying.
+
+Without `--items` it uses a few real starter listings checked on January 1, 2027. To use your own, save them as `candidates.csv` (git-ignored) and run `flip-agent shop --items candidates.csv --open`. Required columns: `name,lot_price,units`. Optional: `source,inbound_shipping,weight_oz,sell_price,sell_through,platform,risk,url,sell_url,sell_url_price,buyer_shipping,checked,note,image,product_id,orders,rating`. `platform` is `ebay`, `mercari`, `poshmark`, `depop`, `whatnot`, `tiktok`, `amazon`, `fb_local`, `fb_shipped` or `offerup`. Leave `sell_price` empty to type it on the page.
 
 On the Vercel site the same page is at `/shop`, behind the password. Paste your own items there with **Load your own items**; they stay in your browser.
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import FindPanel from "./FindPanel";
-import { buyLinks, sellLink, soldLink, sourceLabel } from "./links";
+import { buyLinks, sellLink, sendToFlipShop, soldLink, sourceLabel } from "./links";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // FORMATTING
@@ -716,6 +716,20 @@ export default function App() {
                   </Pill>
                 ))}
               </div>
+              {data.source !== "sample" && filtered.some((r) => r.listing.url) && (
+                <button
+                  onClick={() => {
+                    try {
+                      sendToFlipShop(filtered.filter((r) => r.listing.url).slice(0, 40));
+                    } catch {
+                      setError("This browser is blocking storage, so items can't be sent to Flip shop.");
+                    }
+                  }}
+                  className="rounded-xl bg-k8-purple px-3 py-1.5 text-sm font-semibold text-k8-dark hover:bg-k8-purpleLight"
+                >
+                  Plan these in Flip shop
+                </button>
+              )}
               <div className="ml-auto flex w-full flex-wrap gap-2 sm:w-auto">
                 <input
                   value={query}

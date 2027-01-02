@@ -131,7 +131,7 @@ export default function FindPanel({ onResult, busy, setBusy }) {
     <section className="mb-6 rounded-2xl border border-k8-border bg-k8-card p-4">
       <div className="mb-4 flex flex-wrap gap-5 border-b border-k8-border">
         <Tab active={tab === "search"} onClick={() => setTab("search")}>Search marketplaces</Tab>
-        <Tab active={tab === "links"} onClick={() => setTab("links")}>Add Temu links</Tab>
+        <Tab active={tab === "links"} onClick={() => setTab("links")}>Add links</Tab>
         <Tab active={tab === "csv"} onClick={() => setTab("csv")}>Upload wholesale CSV</Tab>
       </div>
 
@@ -233,8 +233,8 @@ export default function FindPanel({ onResult, busy, setBusy }) {
       {tab === "links" && (
         <div>
           <p className="mb-3 text-xs text-k8-mutedLight">
-            Temu has no public product API, so paste the link and the price you see. Each item is priced against eBay resale
-            listings for the same thing. Works for AliExpress, Alibaba or any other link too.
+            For Temu, Shein, Alibaba, DHgate, Walmart or any other site: paste the product link and the price you see there. These
+            sites don't offer a price lookup, so check the price matches. Each item is priced against eBay resale listings.
           </p>
           <div className="space-y-2">
             {rows.map((r, i) => (
