@@ -1,0 +1,36 @@
+{
+  "_note": "Search links for every site, used by Flip shop and the dashboard. {q} is the URL-encoded search text, {dash} and {under} join words with - or _.",
+  "buy": [
+    {"id": "aliexpress", "name": "AliExpress", "host": "aliexpress", "url": "https://www.aliexpress.us/w/wholesale-{dash}.html"},
+    {"id": "temu", "name": "Temu", "host": "temu", "url": "https://www.temu.com/search_result.html?search_key={q}"},
+    {"id": "shein", "name": "Shein", "host": "shein", "url": "https://us.shein.com/pdsearch/{q}/"},
+    {"id": "alibaba", "name": "Alibaba", "host": "alibaba", "url": "https://www.alibaba.com/trade/search?SearchText={q}"},
+    {"id": "dhgate", "name": "DHgate", "host": "dhgate", "url": "https://www.dhgate.com/wholesale/search.do?act=search&searchkey={q}"},
+    {"id": "madeinchina", "name": "Made-in-China", "host": "made-in-china", "url": "https://www.made-in-china.com/products-search/hot-china-products/{under}.html"},
+    {"id": "globalsources", "name": "Global Sources", "host": "globalsources", "url": "https://www.globalsources.com/searchList/products?keyWord={q}"},
+    {"id": "lightinthebox", "name": "LightInTheBox", "host": "lightinthebox", "url": "https://www.lightinthebox.com/en/index.php?main_page=advanced_search_result&inc_subcat=1&search_in_description=0&keyword={q}"},
+    {"id": "banggood", "name": "Banggood", "host": "banggood", "url": "https://www.banggood.com/search/{dash}.html"},
+    {"id": "faire", "name": "Faire", "host": "faire", "url": "https://www.faire.com/search?q={q}"},
+    {"id": "walmart", "name": "Walmart", "host": "walmart", "url": "https://www.walmart.com/search?q={q}"},
+    {"id": "amazon", "name": "Amazon", "host": "amazon", "url": "https://www.amazon.com/s?k={q}"},
+    {"id": "dollartree", "name": "Dollar Tree", "host": "dollartree", "url": "https://www.dollartree.com/searchresults?Ntt={q}"},
+    {"id": "fivebelow", "name": "Five Below", "host": "fivebelow", "url": "https://www.fivebelow.com/search?q={q}"},
+    {"id": "ebay", "name": "eBay", "host": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw={q}&LH_BIN=1&_sop=15"},
+    {"id": "mercari", "name": "Mercari", "host": "mercari", "url": "https://www.mercari.com/search/?keyword={q}&itemStatuses=1"},
+    {"id": "facebook", "name": "FB Marketplace", "host": "facebook", "url": "https://www.facebook.com/marketplace/search/?query={q}"},
+    {"id": "offerup", "name": "OfferUp", "host": "offerup", "url": "https://offerup.com/search?q={q}"},
+    {"id": "goodwill", "name": "ShopGoodwill", "host": "shopgoodwill", "url": "https://shopgoodwill.com/categories/listing?st={q}"}
+  ],
+  "sell": [
+    {"id": "ebay", "name": "eBay", "host": "ebay", "sold": true, "url": "https://www.ebay.com/sch/i.html?_nkw={q}&LH_Sold=1&LH_Complete=1"},
+    {"id": "mercari", "name": "Mercari", "host": "mercari", "sold": true, "url": "https://www.mercari.com/search/?keyword={q}&itemStatuses=2"},
+    {"id": "poshmark", "name": "Poshmark", "host": "poshmark", "sold": true, "url": "https://poshmark.com/search?query={q}&availability=sold_out"},
+    {"id": "depop", "name": "Depop", "host": "depop", "sold": false, "url": "https://www.depop.com/search/?q={q}"},
+    {"id": "whatnot", "name": "Whatnot", "host": "whatnot", "sold": false, "url": "https://www.whatnot.com/search?query={q}"},
+    {"id": "tiktok", "name": "TikTok Shop", "host": "tiktok", "sold": false, "url": "https://www.tiktok.com/shop/s/{q}"},
+    {"id": "amazon", "name": "Amazon", "host": "amazon", "sold": false, "url": "https://www.amazon.com/s?k={q}"},
+    {"id": "fb_local", "name": "FB local pickup", "host": "facebook", "sold": false, "url": "https://www.facebook.com/marketplace/search/?query={q}"},
+    {"id": "fb_shipped", "name": "FB shipped", "host": "facebook", "sold": false, "url": "https://www.facebook.com/marketplace/search/?query={q}"},
+    {"id": "offerup", "name": "OfferUp local", "host": "offerup", "sold": false, "url": "https://offerup.com/search?q={q}"}
+  ]
+}
