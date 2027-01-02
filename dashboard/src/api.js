@@ -1,4 +1,5 @@
 // Calls to the flip-agent API (src/flip_agent/web.py), plus CSV import parsing.
+import { siteFromUrl } from "./links";
 
 async function call(path, options) {
   let res;
@@ -130,10 +131,5 @@ export function titleFromUrl(url) {
 }
 
 export function sourceFromUrl(url) {
-  try {
-    const host = new URL(url).hostname;
-    return ["temu", "aliexpress", "alibaba", "dhgate", "amazon", "walmart", "ebay"].find((s) => host.includes(s)) || "import";
-  } catch {
-    return "import";
-  }
+  return siteFromUrl(url)?.id || "import";
 }
