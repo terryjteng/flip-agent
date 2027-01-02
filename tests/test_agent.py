@@ -11,10 +11,10 @@ def _listing(price, **kw):
 
 def test_profit_math():
     ev = evaluate(_listing(50), COMPS, Settings())
-    # 190 - (190*0.1325 + 0.40 = 25.575 -> 25.58) - 10 shipping - 50 cost
+    # 190 - (190*0.136 + 0.40 = 26.24) - 10 shipping - 50 cost
     assert ev.estimate.value == 190
-    assert ev.sale_fees == 25.58
-    assert ev.profit == 104.42
+    assert ev.sale_fees == 26.24
+    assert ev.profit == 103.76
     assert ev.decision == "BUY"
 
 
