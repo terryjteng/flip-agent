@@ -155,6 +155,11 @@ def test_evaluate_items_validates_and_prices(fake_ebay):
     assert row["estimate"]["comp_count"] >= 3
 
 
+def test_hosted_shop_page():
+    html = web.shop_page()
+    assert "<h1>Flip shop</h1>" in html and "__CONFIG__" not in html
+
+
 def test_http_handler_routes():
     server = ThreadingHTTPServer(("127.0.0.1", 0), web.ApiHandler)
     threading.Thread(target=server.serve_forever, daemon=True).start()

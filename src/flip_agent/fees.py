@@ -1,6 +1,7 @@
 """Selling-platform fee schedules.
 
-The defaults below are rough, illustrative numbers. Marketplaces change their
+The defaults below are the US rates for most categories without a store,
+checked January 2027. Marketplaces change their
 fees often and vary them by category, so check each platform's current fee
 page and override these in your config file (see config.example.toml).
 """
@@ -27,8 +28,8 @@ class FeeSchedule:
 
 
 DEFAULT_FEES: dict[str, FeeSchedule] = {
-    "ebay": FeeSchedule("ebay", percent=0.1325, fixed=0.40),
-    "mercari": FeeSchedule("mercari", percent=0.10, fixed=0.50),
+    "ebay": FeeSchedule("ebay", percent=0.136, fixed=0.40),
+    "mercari": FeeSchedule("mercari", percent=0.10),
     "poshmark": FeeSchedule("poshmark", percent=0.20, min_fee=2.95),
     "facebook": FeeSchedule("facebook", percent=0.0),  # local pickup
     "local": FeeSchedule("local", percent=0.0),

@@ -29,9 +29,9 @@ min_net_per_unit = 3.0          # below this an item is flagged "Thin margin"
 # Fee overrides. The built-in rates are approximate; check each
 # marketplace's current fee page and set real numbers here.
 [fees.ebay]
-percent = 0.1325
+percent = 0.136
 fixed = 0.40
 
 [fees.mercari]
 percent = 0.10
-fixed = 0.50
+fixed = 0.0

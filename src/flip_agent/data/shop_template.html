@@ -20,6 +20,7 @@ h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500}
 header{background:var(--top);color:var(--topink)}
 header .row{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0}
+header a{color:#9cc0cc;font-size:14px}
 header p{margin:6px 0 0;color:#9cc0cc;max-width:60ch}
 label.bud{display:grid;gap:4px;font-size:14px;color:#9cc0cc}
 .bud span.in{display:flex;align-items:center;background:#0c3242;border:1px solid #1c4b5e;border-radius:10px;padding:0 12px}
@@ -116,6 +117,7 @@ th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white
  <div class="wrap">
   <div class="row">
    <div>
+    <a id="home" href="/" hidden>← Dashboard</a>
     <h1>Flip shop</h1>
     <p>Shop bulk packs to resell. Every card shows what one sale really leaves you after fees, postage and packaging.</p>
    </div>
@@ -323,6 +325,8 @@ $('reset').addEventListener('click',()=>{S.csv='';S.cart={};S.plat={};S.sell={};
 
 $('feeTbl').innerHTML='<thead><tr><th>Site</th><th>Fee</th><th>Fixed</th><th>You pay postage</th></tr></thead><tbody>'+Object.entries(C.platforms).map(([k,p])=>`<tr><td>${esc(PNAME[k]||k)}</td><td>${(p.pct*100).toFixed(1)}%${p.min_fee?` (min $${p.min_fee})`:''}</td><td>${usd(p.fixed)}</td><td>${p.seller_pays_ship?'Yes':'No'}</td></tr>`).join('')+'</tbody>';
 $('otherCfg').textContent=`Postage by weight: ${C.outbound_shipping_by_oz.map(([w,c])=>(w>999?'heavier':'up to '+w+' oz')+' '+usd(c)).join(', ')}. Packaging ${usd(C.packaging_cost_per_unit)} a unit. Unsold units assumed to recover ${Math.round(C.unsold_salvage_rate*100)}% of cost. No item takes more than ${Math.round(C.max_share_per_item*100)}% of the budget in the agent's picks.`;
+
+$('home').hidden=!/^\/shop\/?$/.test(location.pathname); // only on the hosted site
 
 function start(d){
  try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}

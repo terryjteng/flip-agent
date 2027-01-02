@@ -87,13 +87,15 @@ To add a source, subclass `Source` in `src/flip_agent/sources/`, implement `list
 
 ## Configuration
 
-Copy `config.example.toml` to `flip-agent.toml` (git-ignored) to set profit targets, per-category shipping costs, and fee rates. **The built-in fee rates are approximate.** Marketplaces change fees often and by category, so check current rates before relying on the numbers.
+Copy `config.example.toml` to `flip-agent.toml` (git-ignored) to set profit targets, per-category shipping costs, and fee rates. **The built-in fee rates are US rates for most categories, checked January 2027.** Marketplaces change fees often and by category, so check current rates before relying on the numbers.
 
 ## Flip shop
 
 `flip-agent shop --open` builds `flip-shop.html`, a single page for planning bulk buys. It needs no keys or server. Each pack shows cost, fees, postage and profit per unit, with a cart that tracks your budget and makes a shopping list. Counterfeit, recalled and similar risky items are blocked.
 
 Without `--items` it uses made-up samples. To use your own, save them as `candidates.csv` (git-ignored) and run `flip-agent shop --items candidates.csv --open`. Required columns: `name,lot_price,units`. Optional: `source,inbound_shipping,weight_oz,sell_price,sell_through,platform,risk,url,image,product_id,orders,rating`. `platform` is `ebay`, `mercari`, `poshmark`, `fb_local` or `fb_shipped`. Leave `sell_price` empty to type it on the page.
+
+On the Vercel site the same page is at `/shop`, behind the password. Paste your own items there with **Load your own items**; they stay in your browser.
 
 Fees come from `[fees.*]` and the other assumptions from `[shop]` in `flip-agent.toml`.
 

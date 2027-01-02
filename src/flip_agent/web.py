@@ -10,6 +10,7 @@
        {"items": [{title, price, url, quantity, shipping_in, image_url, source}],
         "ship_out": ..., "min_profit": ..., "min_roi": ...}
                                    wholesale CSV rows)
+  GET  /shop (or /api/shop)        the Flip shop page (HTML)
 
 ``ApiHandler`` is a BaseHTTPRequestHandler, so the same class serves Vercel's
 Python runtime (api/*.py) and the local dev server (dashboard/scripts/dev_api.py).
@@ -27,6 +28,7 @@ from .config import Settings, load_settings
 from .live import BUY_SOURCES, find_listings, live_settings, price_listings
 from .models import Listing
 from .report import build_report
+from .shop import read_items, render_shop, shop_config
 
 MAX_ITEMS = 60  # per evaluate request, to protect API quotas
 MAX_LIMIT = 40  # listings per source per scan
@@ -120,11 +122,17 @@ def evaluate_items(body: dict) -> dict:
     return build_report(pairs, settings, source=body.get("source") or "import", notes=notes)
 
 
+def shop_page() -> str:
+    """Flip shop with the sample items; your own are pasted in and stay in the browser."""
+    return render_shop(read_items(), shop_config(load_settings(os.environ.get("FLIP_AGENT_CONFIG"))))
+
+
 class ApiHandler(BaseHTTPRequestHandler):
-    def _send(self, status_code: int, payload: dict) -> None:
-        body = json.dumps(payload).encode("utf-8")
+    def _send(self, status_code: int, payload: dict | str) -> None:
+        html = isinstance(payload, str)
+        body = (payload if html else json.dumps(payload)).encode("utf-8")
         self.send_response(status_code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Type", f"{'text/html' if html else 'application/json'}; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -136,6 +144,8 @@ class ApiHandler(BaseHTTPRequestHandler):
         try:
             if method == "GET" and endpoint == "status":
                 return self._send(200, status())
+            if method == "GET" and endpoint == "shop":
+                return self._send(200, shop_page())
             if method == "GET" and endpoint == "scan":
                 params = {k: v[-1] for k, v in parse_qs(url.query).items()}
                 return self._send(200, scan(params))

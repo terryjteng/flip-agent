@@ -641,6 +641,12 @@ export default function App() {
                     : `Your ${data.source} items, priced ${new Date(data.generated_at).toLocaleString()}`}
             </p>
           </div>
+          <a
+            href="/shop"
+            className="rounded-xl border border-k8-border px-3 py-1.5 text-sm text-k8-mutedLight hover:border-k8-purple hover:text-k8-white"
+          >
+            Flip shop
+          </a>
           <button
             onClick={() => fileRef.current?.click()}
             className="rounded-xl border border-k8-border px-3 py-1.5 text-sm text-k8-mutedLight hover:border-k8-purple hover:text-k8-white"
