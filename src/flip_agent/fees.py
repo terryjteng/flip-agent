@@ -31,6 +31,10 @@ DEFAULT_FEES: dict[str, FeeSchedule] = {
     "ebay": FeeSchedule("ebay", percent=0.136, fixed=0.40),
     "mercari": FeeSchedule("mercari", percent=0.10),
     "poshmark": FeeSchedule("poshmark", percent=0.20, min_fee=2.95),
+    "depop": FeeSchedule("depop", percent=0.033, fixed=0.45),  # payment processing only
+    "whatnot": FeeSchedule("whatnot", percent=0.109, fixed=0.30),  # 8% + 2.9% processing
+    "tiktok": FeeSchedule("tiktok", percent=0.06),
+    "amazon": FeeSchedule("amazon", percent=0.15, fixed=0.99, min_fee=1.29),  # individual plan
     "facebook": FeeSchedule("facebook", percent=0.0),  # local pickup
     "local": FeeSchedule("local", percent=0.0),
 }
