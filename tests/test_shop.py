@@ -15,8 +15,8 @@ def test_shop_command_writes_page(tmp_path, capsys):
     assert main(["shop", "-o", str(out), "--budget", "250"]) == 0
     html = out.read_text(encoding="utf-8")
     assert embedded(html, "cfg")["budget"] == 250
-    assert "LED strip lights" in embedded(html, "seed")
-    assert "5 items" in capsys.readouterr().out
+    assert "sunset lamp" in embedded(html, "seed")
+    assert "4 items" in capsys.readouterr().out
 
 
 def test_fees_and_shop_settings_come_from_config(tmp_path):
@@ -26,6 +26,21 @@ def test_fees_and_shop_settings_come_from_config(tmp_path):
     assert cfg["budget"] == 60
     assert cfg["platforms"]["ebay"]["pct"] == 0.15
     assert cfg["platforms"]["fb_shipped"]["pct"] == 0.05
+
+
+def test_starter_items_have_matching_buy_and_sale_links():
+    hosts = {s["id"]: s["host"] for s in shop_config(Settings())["sites"]["sell"]}
+    for item in read_items():
+        assert item["url"].startswith("https://") and item["checked"]
+        assert f".{hosts[item['platform']]}." in item["sell_url"]
+        assert float(item["sell_price"]) <= float(item["sell_url_price"])
+
+
+def test_every_selling_site_has_fees_and_a_search_link():
+    cfg = shop_config(Settings())
+    assert {s["id"] for s in cfg["sites"]["sell"]} == set(cfg["platforms"])
+    for site in cfg["sites"]["buy"] + cfg["sites"]["sell"]:
+        assert site["url"].startswith("https://") and "{" in site["url"] and site["host"] in site["url"]
 
 
 def test_blank_columns_get_defaults(tmp_path):
